@@ -1509,3 +1509,36 @@ h3 { font-size: 1.65rem; }
   .pm-puntos li:first-child { grid-column: auto; }
   .pm-puntos li { flex-direction: column; align-items: flex-start; gap: 14px; min-height: 128px; padding: 20px 18px; font-size: 1rem; }
 }
+
+/* ================================================================
+   34i (28/11/2026): Compartir, Ver disponibilidad y Dónde reservar
+   ================================================================ */
+.ficha-titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.ficha-titulo h1 { min-width: 0; }
+.compartir { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 8px 17px 8px 13px; border: 1.5px solid var(--linea); border-radius: 999px; background: transparent; color: var(--texto); font: 600 .94rem/1 var(--cuerpo); cursor: pointer; transition: background-color .18s ease, border-color .18s ease, transform .15s ease; }
+.compartir .ic { color: var(--dorado-claro); }
+.compartir:hover { background: var(--azul-claro); border-color: var(--dorado); }
+.compartir:active { transform: scale(.96); }
+.compartir:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+.ver-dispo { margin-top: 18px; }
+.reserva:focus { outline: none; }
+.reserva-wa { display: grid; gap: 10px; margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--linea); }
+.reserva-wa p { font-size: .94rem; font-weight: 600; }
+/* El verde de WhatsApp en "Dónde reservar" (la regla naranja de .boton venía después y le ganaba) */
+.reserva .boton.boton-wa { background: #25D366; color: var(--tinta); }
+.reserva .boton.boton-wa:hover { background: #3DE07A; }
+.aviso-corto { position: fixed; z-index: 60; left: 50%; bottom: calc(var(--barra-alto) + env(safe-area-inset-bottom) + 88px); margin: 0; padding: 11px 20px; border-radius: 999px; background: var(--texto); color: var(--tinta); font-weight: 600; font-size: .94rem; white-space: nowrap; box-shadow: 0 10px 28px rgba(4, 30, 38, .4); opacity: 0; transform: translate(-50%, 10px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.aviso-corto.visible { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 899px) {
+  /* El botón va fijo abajo, sobre la barra; el cuerpo deja su espacio para que no tape nada */
+  body[data-pagina="propiedad"] { padding-bottom: calc(var(--barra-alto) + env(safe-area-inset-bottom) + 76px); }
+  .ver-dispo { position: fixed; z-index: 36; left: 0; right: 0; bottom: calc(var(--barra-alto) + env(safe-area-inset-bottom)); margin: 0; padding: 12px var(--margen) 10px; background: linear-gradient(to top, var(--fondo) 62%, rgba(19, 79, 93, 0)); transition: opacity .2s ease, transform .22s ease; }
+  .ver-dispo .boton { width: 100%; box-shadow: 0 8px 22px rgba(4, 30, 38, .35); }
+  .ver-dispo.oculto { opacity: 0; transform: translateY(14px); pointer-events: none; }
+}
+@media (min-width: 900px) {
+  .aviso-corto { bottom: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ver-dispo, .aviso-corto, .compartir { transition: none; }
+}

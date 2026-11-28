@@ -225,8 +225,10 @@
     return '<a class="boton ' + (clase || "") + '" href="' + esc(waUrl(mensaje)) + '" target="_blank" rel="noopener noreferrer">' + icono("wa") + "<span>" + esc(texto) + "</span></a>";
   }
 
-  /* Cada propiedad tiene su página propia (hospedaje/<id>.html, con su foto al compartir) */
-  function fichaUrl(p) { return "propiedad.html?id=" + encodeURIComponent(p.id); }
+  /* Cada propiedad tiene su página propia (<id>.html, con su título y su foto al compartirla).
+     El generador anota en <body data-fichas> cuáles existen; si falta alguna, se usa propiedad.html?id= */
+  var FICHAS = (document.body.getAttribute("data-fichas") || "").split(" ").filter(Boolean);
+  function fichaUrl(p) { return FICHAS.indexOf(p.id) > -1 ? p.id + ".html" : "propiedad.html?id=" + encodeURIComponent(p.id); }
 
   /* Tarjeta de propiedad: hasta 5 fotos que se deslizan con el dedo (o con flechas en la computadora) */
   var FOTOS_TARJETA = 5;
@@ -252,7 +254,7 @@
       '<h3><a href="' + url + '">' + esc(t[0]) + "</a></h3>" + (t[1] ? '<p class="tarjeta-sub">' + esc(t[1]) + "</p>" : "") +
       (p.resumen ? '<p class="tarjeta-resumen">' + esc(p.resumen) + "</p>" : "") +
       '<p class="tarjeta-datos">' + datos.join("") + "</p>" +
-      '<div class="tarjeta-acciones">' + botonWa("Consultar disponibilidad", msg("propiedad", { propiedad: t[0], zona: nombreZona(d, p.zona) }), "boton-reserva") +
+      '<div class="tarjeta-acciones"><a class="boton boton-reserva" href="' + url + '#donde-reservar">' + icono("calendario") + "<span>Ver disponibilidad</span></a>" +
       '<a class="enlace tarjeta-ver" href="' + url + '">Ver fotos y detalles' + icono("flecha") + "</a></div>" +
       "</div></article>";
   }
@@ -681,8 +683,9 @@
     /* Enlaces viejos: si el id cambió (ids_anteriores en propiedades.json), se lleva a la ficha nueva */
     if (!p) {
       var nueva = d.propiedades.filter(function (x) { return lista(x.ids_anteriores).indexOf(id) > -1; })[0];
-      if (nueva) { location.replace(fichaUrl(nueva)); return; }
+      if (nueva) { location.replace(fichaUrl(nueva) + location.hash); return; }
     }
+    if (p && !caja.getAttribute("data-id") && FICHAS.indexOf(p.id) > -1) { location.replace(fichaUrl(p) + location.hash); return; }
     if (!p) {
       var pausada = d.inactivas.filter(function (x) { return x.id === id; })[0];
       document.title = "Propiedad no disponible · " + (CFG.marca || "Cotomaya Venezuela");
@@ -728,13 +731,15 @@
       (cat.nombre ? '<div class="ancho dato-cat"><dt>Categoría</dt><dd><span class="sello-cat">' + esc(cat.nombre) + "</span></dd>" + (cat.descripcion ? "<p>" + esc(cat.descripcion) + "</p>" : "") + "</div>" : "") +
       "</dl>";
 
-    /* Reserva: solo las plataformas con enlace, y siempre WhatsApp */
+    /* Dónde reservar (34i): primero las plataformas de esa propiedad; si no la encuentra ahí, el WhatsApp.
+       Sin plataformas, solo el WhatsApp */
     var plats = PLATAFORMAS.filter(function (x) { return p.enlaces[x[0]]; });
-    var reserva = '<aside class="reserva" aria-label="Reservar">' + "<h2>Reservar</h2>" + tarifa() +
-      (plats.length ? "<p>Reserve en la plataforma que prefiera:</p><div class=\"plataformas\">" + plats.map(function (x) {
+    var reserva = '<aside class="reserva" id="donde-reservar" aria-labelledby="donde-reservar-t" tabindex="-1">' + '<h2 id="donde-reservar-t">Dónde reservar</h2>' +
+      (plats.length ? '<p>Consulte la disponibilidad en estas plataformas.</p><div class="plataformas">' + plats.map(function (x) {
         return '<a class="plat plat-' + x[0] + '" href="' + esc(p.enlaces[x[0]]) + '" target="_blank" rel="noopener noreferrer">Reservar en ' + x[1] + "<small>Abre " + x[1] + "</small></a>";
-      }).join("") + '</div><p class="reserva-o">o directo con nosotros</p>' : "<p>Escríbanos con sus fechas y le confirmamos la disponibilidad.</p>") +
-      botonWa("Consultar disponibilidad", mensaje, "boton-reserva") +
+      }).join("") + '</div><div class="reserva-wa"><p>¿No la encuentra disponible en las plataformas? Escríbanos por WhatsApp</p>' +
+        botonWa("Escribir por WhatsApp", mensaje, "boton-wa") + "</div>"
+        : "<p>Escríbanos por WhatsApp con sus fechas y le confirmamos la disponibilidad.</p>" + botonWa("Consultar por WhatsApp", mensaje, "boton-wa")) +
       (p.ubicacion_maps ? '<a class="boton boton-claro" href="' + esc(p.ubicacion_maps) + '" target="_blank" rel="noopener noreferrer">' + icono("mapa") + "<span>Ver en Google Maps</span></a>" : "") +
       "</aside>";
 
@@ -759,10 +764,14 @@
     caja.innerHTML = '<div class="contenedor ficha-cabeza"><nav class="migas" aria-label="Ruta"><a href="hospedajes.html">Hospedajes</a><span aria-hidden="true">/</span>' +
       (amb ? '<a href="hospedajes.html?ambito=' + encodeURIComponent(p.ambito) + '">' + esc(amb.nombre) + '</a><span aria-hidden="true">/</span>' : "") +
       '<a href="destino.html?z=' + encodeURIComponent(p.zona) + '">' + esc(zona) + "</a></nav>" +
-      "<h1>" + esc(tp[0]) + (p.ejemplo === true ? ' <span class="ejemplo ejemplo-ficha">Ejemplo</span>' : "") + "</h1>" +
+      '<div class="ficha-titulo"><h1>' + esc(tp[0]) + (p.ejemplo === true ? ' <span class="ejemplo ejemplo-ficha">Ejemplo</span>' : "") + "</h1>" +
+      '<button type="button" class="compartir" data-compartir>' + icono("compartir") + "<span>Compartir</span></button></div>" +
       (tp[1] ? '<p class="ficha-linea">' + esc(tp[1]) + "</p>" : "") +
-      '<p class="ficha-sub">' + esc(nombreTipo(p.tipo)) + " · " + esc(zona) + (cat.nombre ? ' · <span class="sello-cat">' + esc(cat.nombre) + "</span>" : "") + "</p></div>" +
+      '<p class="ficha-sub">' + esc(nombreTipo(p.tipo)) + " · " + esc(zona) + (cat.nombre ? ' · <span class="sello-cat">' + esc(cat.nombre) + "</span>" : "") + "</p>" +
+      '<div class="ver-dispo" data-ver-dispo><a class="boton" href="#donde-reservar">' + icono("calendario") + "<span>Ver disponibilidad</span></a></div></div>" +
       gal + '<div class="contenedor ficha-cuerpo"><div class="ficha-izq">' + datos + nota + texto + incluye + videos + "</div>" + reserva + "</div>" + bloqueOtras;
+
+    fichaAcciones(caja, tp);
 
     /* Interacción de la galería */
     var tira = $("[data-tira]", caja), minis = $("[data-minis]", caja), cuentaT = $("[data-tira-cuenta]", caja);
@@ -805,6 +814,50 @@
       });
     });
   };
+
+  /* ---- Ficha: Compartir, Ver disponibilidad y aviso corto ---- */
+  var avisoT = null;
+  function avisoCorto(texto) {
+    var a = $("[data-aviso-corto]");
+    if (!a) { a = document.createElement("p"); a.className = "aviso-corto"; a.setAttribute("data-aviso-corto", ""); a.setAttribute("role", "status"); document.body.appendChild(a); }
+    a.textContent = texto; a.classList.add("visible");
+    clearTimeout(avisoT); avisoT = setTimeout(function () { a.classList.remove("visible"); }, 2400);
+  }
+  function copiar(texto) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
+    return new Promise(function (ok, mal) {
+      var t = document.createElement("textarea");
+      t.value = texto; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(t); t.select();
+      try { if (document.execCommand("copy")) ok(); else mal(); } catch (err) { mal(err); }
+      document.body.removeChild(t);
+    });
+  }
+  function fichaAcciones(caja, tp) {
+    var can = $('link[rel="canonical"]'), url = can ? can.href : location.href.split("#")[0];
+    var b = $("[data-compartir]", caja);
+    if (b) b.addEventListener("click", function () {
+      var datosC = { title: tp[0], text: tp[1] ? tp[0] + ". " + tp[1] : tp[0], url: url };
+      function aCopiar() { copiar(url).then(function () { avisoCorto("Enlace copiado"); }, function () { avisoCorto("No se pudo copiar el enlace"); }); }
+      if (navigator.share) {
+        navigator.share(datosC).catch(function (err) { if (!err || err.name !== "AbortError") aCopiar(); });
+      } else aCopiar();
+    });
+    var bloque = $("#donde-reservar", caja), ver = $("[data-ver-dispo]", caja);
+    if (!bloque) return;
+    if (ver) {
+      $("a", ver).addEventListener("click", function (ev) {
+        ev.preventDefault();
+        bloque.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
+        bloque.focus({ preventScroll: true });
+      });
+      /* En el teléfono el botón va fijo abajo y se esconde cuando "Dónde reservar" ya está en pantalla (o ya quedó arriba) */
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { ver.classList.toggle("oculto", en[0].isIntersecting || en[0].boundingClientRect.top < 0); }, { threshold: [0, .15] }).observe(bloque);
+      }
+    }
+    if (location.hash === "#donde-reservar") requestAnimationFrame(function () { bloque.scrollIntoView({ block: "start" }); });
+  }
 
   /* Comercial de TV en Tours (config.video_tv): el video se pide recién al tocar play */
   document.addEventListener("click", function (ev) {
