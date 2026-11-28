@@ -78,6 +78,8 @@
      Sin código, se usa el título de Airbnb partido como siempre. El nombre real nunca se publica. */
   function tituloProp(p) {
     var c = String(p.codigo || "").trim();
+    /* "titulo" (opcional) reemplaza al armado tipo + código, por ejemplo "Condo DA32 privado" */
+    if (c && String(p.titulo || "").trim()) return [String(p.titulo).trim(), String(p.linea || "").trim()];
     return c ? [nombreTipo(p.tipo) + " " + c, String(p.linea || "").trim()] : partes(p.nombre);
   }
 
@@ -223,10 +225,13 @@
     return '<a class="boton ' + (clase || "") + '" href="' + esc(waUrl(mensaje)) + '" target="_blank" rel="noopener noreferrer">' + icono("wa") + "<span>" + esc(texto) + "</span></a>";
   }
 
+  /* Cada propiedad tiene su página propia (hospedaje/<id>.html, con su foto al compartir) */
+  function fichaUrl(p) { return "propiedad.html?id=" + encodeURIComponent(p.id); }
+
   /* Tarjeta de propiedad: hasta 5 fotos que se deslizan con el dedo (o con flechas en la computadora) */
   var FOTOS_TARJETA = 5;
   function tarjeta(d, p, sizes) {
-    var url = "propiedad.html?id=" + encodeURIComponent(p.id);
+    var url = fichaUrl(p);
     var cat = categoria(p.categoria), t = tituloProp(p);
     var datos = [];
     if (p.capacidad) datos.push("<span>" + icono("personas") + plural(p.capacidad, "persona", "personas") + "</span>");
@@ -671,8 +676,13 @@
   }
   PAGINAS.propiedad = function (d) {
     D_ACTUAL = d;
-    var caja = $("[data-ficha]"), id = param("id");
+    var caja = $("[data-ficha]"), id = caja.getAttribute("data-id") || param("id");
     var p = d.propiedades.filter(function (x) { return x.id === id; })[0];
+    /* Enlaces viejos: si el id cambió (ids_anteriores en propiedades.json), se lleva a la ficha nueva */
+    if (!p) {
+      var nueva = d.propiedades.filter(function (x) { return lista(x.ids_anteriores).indexOf(id) > -1; })[0];
+      if (nueva) { location.replace(fichaUrl(nueva)); return; }
+    }
     if (!p) {
       var pausada = d.inactivas.filter(function (x) { return x.id === id; })[0];
       document.title = "Propiedad no disponible · " + (CFG.marca || "Cotomaya Venezuela");

@@ -1,11 +1,11 @@
 [
   {
-    "id": "apartamento-p32",
-    "nombre": "Apartamento P32 | Condominio privado, planta eléctrica total y mascotas sin costo",
-    "codigo": "P32",
-    "linea": "Condominio privado, planta eléctrica total y mascotas sin costo",
+    "id": "apartamento-da32",
+    "nombre": "Condo DA32 privado | Familiar, para grupos, con planta eléctrica 100 % y pet friendly gratis",
+    "codigo": "DA32",
+    "linea": "Familiar, para grupos, con planta eléctrica 100 % y pet friendly gratis",
     "tipo": "apartamento",
-    "categoria": "B",
+    "categoria": "",
     "ambito": "nacional",
     "destino": "venezuela",
     "zona": "ciudad-flamingo",
@@ -30,43 +30,43 @@
     "nota": "Lencería y toallas no incluidas. Traslados en lancha y tours aparte.",
     "fotos": [
       {
-        "archivo": "apartamento-p32/01.webp",
+        "archivo": "apartamento-da32/01.webp",
         "alt": "Piscina"
       },
       {
-        "archivo": "apartamento-p32/02.webp",
+        "archivo": "apartamento-da32/02.webp",
         "alt": "Piscina"
       },
       {
-        "archivo": "apartamento-p32/03.webp",
+        "archivo": "apartamento-da32/03.webp",
         "alt": "Piscina"
       },
       {
-        "archivo": "apartamento-p32/04.webp",
+        "archivo": "apartamento-da32/04.webp",
         "alt": "Comedor"
       },
       {
-        "archivo": "apartamento-p32/05.webp",
+        "archivo": "apartamento-da32/05.webp",
         "alt": "Sala"
       },
       {
-        "archivo": "apartamento-p32/06.webp",
+        "archivo": "apartamento-da32/06.webp",
         "alt": "Cocina"
       },
       {
-        "archivo": "apartamento-p32/07.webp",
+        "archivo": "apartamento-da32/07.webp",
         "alt": "Cocina"
       },
       {
-        "archivo": "apartamento-p32/08.webp",
+        "archivo": "apartamento-da32/08.webp",
         "alt": "Habitación"
       },
       {
-        "archivo": "apartamento-p32/09.webp",
+        "archivo": "apartamento-da32/09.webp",
         "alt": "Habitación"
       },
       {
-        "archivo": "apartamento-p32/10.webp",
+        "archivo": "apartamento-da32/10.webp",
         "alt": "Baño"
       }
     ],
@@ -75,7 +75,12 @@
       "airbnb": "https://www.airbnb.com/rooms/1726978302943221768",
       "stay": "https://estei.app/stay/17904834717103319444/profile"
     },
-    "ubicacion_maps": ""
+    "ubicacion_maps": "",
+    "titulo": "Condo DA32 privado",
+    "ids_anteriores": [
+      "apartamento-p32",
+      "condo-ciudad-flamingo"
+    ]
   },
   {
     "id": "villa-a12",
