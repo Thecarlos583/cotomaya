@@ -95,10 +95,11 @@
     "destacada": true,
     "activa": true,
     "capacidad": 12,
-    "habitaciones": 4,
+    "habitaciones": 3,
+    "habitaciones_extra": "mezzanina",
     "banos": 3,
     "resumen": "Villa de tres niveles con piscina privada y jacuzzi, a unos 17 minutos de Tucacas.",
-    "descripcion": "Villa de tres niveles rodeada de naturaleza, con cuatro habitaciones, piscina privada, jacuzzi y área para cocinar al aire libre. Pensada para familias y grupos de amigos, con planta eléctrica para no depender de la luz.",
+    "descripcion": "Villa de tres niveles rodeada de naturaleza, con tres habitaciones y una mezzanina con camas (un espacio abierto tipo sala, como una terraza cerrada), piscina privada, jacuzzi y área para cocinar al aire libre. Pensada para familias y grupos de amigos, con planta eléctrica para no depender de la luz.",
     "incluye": [
       "Piscina privada",
       "Jacuzzi",

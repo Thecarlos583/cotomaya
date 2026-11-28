@@ -235,7 +235,7 @@
     var cat = categoria(p.categoria), t = tituloProp(p);
     var datos = [];
     if (p.capacidad) datos.push("<span>" + icono("personas") + plural(p.capacidad, "persona", "personas") + "</span>");
-    if (p.habitaciones) datos.push("<span>" + icono("cama") + plural(p.habitaciones, "habitación", "habitaciones") + "</span>");
+    if (p.habitaciones) datos.push("<span>" + icono("cama") + plural(p.habitaciones, "habitación", "habitaciones") + (p.habitaciones_extra ? " + " + esc(p.habitaciones_extra) : "") + "</span>");
     var fotos = p.fotos.slice(0, FOTOS_TARJETA), n = fotos.length;
     var sz = sizes || "(min-width:900px) 30vw, 88vw";
     var pista = n ? '<span class="t-pista" data-t-pista>' + fotos.map(function (r, k) {
@@ -720,7 +720,7 @@
     var datos = '<dl class="datos-ficha">' +
       "<div><dt>" + icono("casa") + "Tipo</dt><dd>" + esc(nombreTipo(p.tipo)) + "</dd></div>" +
       (p.capacidad ? "<div><dt>" + icono("personas") + "Capacidad</dt><dd>" + plural(p.capacidad, "persona", "personas") + "</dd></div>" : "") +
-      (p.habitaciones ? "<div><dt>" + icono("cama") + "Habitaciones</dt><dd>" + p.habitaciones + "</dd></div>" : "") +
+      (p.habitaciones ? "<div><dt>" + icono("cama") + "Habitaciones</dt><dd>" + p.habitaciones + (p.habitaciones_extra ? " + " + esc(p.habitaciones_extra) : "") + "</dd></div>" : "") +
       (p.banos ? "<div><dt>" + icono("bano") + "Baños</dt><dd>" + String(p.banos).replace(".", ",") + "</dd></div>" : "") +
       '<div class="ancho"><dt>' + icono("mapa") + "Zona</dt><dd>" + esc(zona) + (dest ? ", " + esc(dest.nombre) : "") + "</dd></div>" +
       (p.horario ? '<div class="ancho"><dt>' + icono("reloj") + "Horario</dt><dd>" + esc(p.horario) + "</dd></div>" : "") +
