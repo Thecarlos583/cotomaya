@@ -315,6 +315,100 @@
     "ubicacion_maps": ""
   },
   {
+    "id": "casa-c20",
+    "nombre": "Casa C20 | Tu hogar vacacional en Chichiriviche",
+    "codigo": "C20",
+    "linea": "Tu hogar vacacional en Chichiriviche",
+    "tipo": "casa",
+    "categoria": "",
+    "ambito": "nacional",
+    "destino": "venezuela",
+    "zona": "chichiriviche",
+    "destacada": false,
+    "activa": true,
+    "capacidad": 20,
+    "habitaciones": 7,
+    "banos": 0,
+    "horario": "Entrada 3:00 p. m. · Salida 11:00 a. m.",
+    "estadia_minima": "3 días y 2 noches",
+    "resumen": "Casa vacacional con piscina privada y 7 habitaciones para un solo grupo de 15 a 20 personas.",
+    "descripcion": "Casa vacacional en Chichiriviche para un solo grupo de 15 a 20 personas, con piscina privada disponible las 24 horas y dos cocinas equipadas.\nSiete habitaciones: 3 matrimoniales, 2 triples y 2 cuádruples. Se habilitan de acuerdo con la cantidad de personas. Todas tienen aire acondicionado, ventilador y baño privado con servicio de toallas.\nLa planta eléctrica no enciende los aires acondicionados; por eso todas las habitaciones tienen ventilador.",
+    "incluye": [
+      "Piscina privada las 24 horas",
+      "Wifi en toda la propiedad",
+      "Estacionamiento privado",
+      "Parrillera portátil",
+      "2 cocinas equipadas con todos los utensilios",
+      "Cerco eléctrico",
+      "Planta eléctrica (no enciende los aires acondicionados)",
+      "Aire acondicionado y ventilador en cada habitación",
+      "Baño privado con servicio de toallas en cada habitación",
+      "Se aceptan mascotas"
+    ],
+    "nota": "Se aceptan mascotas con un cobro único por mascota.",
+    "fotos": [
+      {
+        "archivo": "casa-c20/01.webp",
+        "alt": "Casa de tres pisos con piscina privada"
+      },
+      {
+        "archivo": "casa-c20/02.webp",
+        "alt": "Piscina y jardín con palmeras"
+      },
+      {
+        "archivo": "casa-c20/03.webp",
+        "alt": "Piscina vista desde la churuata"
+      },
+      {
+        "archivo": "casa-c20/04.webp",
+        "alt": "Habitación con ventana"
+      },
+      {
+        "archivo": "casa-c20/05.webp",
+        "alt": "Habitación con dos camas"
+      },
+      {
+        "archivo": "casa-c20/06.webp",
+        "alt": "Habitación matrimonial"
+      },
+      {
+        "archivo": "casa-c20/07.webp",
+        "alt": "Habitación con televisor"
+      },
+      {
+        "archivo": "casa-c20/08.webp",
+        "alt": "Habitación con dos camas"
+      },
+      {
+        "archivo": "casa-c20/09.webp",
+        "alt": "Habitación matrimonial"
+      },
+      {
+        "archivo": "casa-c20/10.webp",
+        "alt": "Baño con ducha"
+      }
+    ],
+    "videos": [
+      {
+        "archivo": "casa-c20/video-1.mp4",
+        "portada": "casa-c20/video-1.webp"
+      },
+      {
+        "archivo": "casa-c20/video-2.mp4",
+        "portada": "casa-c20/video-2.webp"
+      },
+      {
+        "archivo": "casa-c20/video-3.mp4",
+        "portada": "casa-c20/video-3.webp"
+      }
+    ],
+    "enlaces": {
+      "airbnb": "",
+      "stay": ""
+    },
+    "ubicacion_maps": ""
+  },
+  {
     "id": "apartamento-l6",
     "nombre": "Apartamento L6 | Frente al mar, con playa y planta eléctrica total",
     "codigo": "L6",

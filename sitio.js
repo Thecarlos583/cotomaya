@@ -713,6 +713,8 @@
       (p.habitaciones ? "<div><dt>" + icono("cama") + "Habitaciones</dt><dd>" + p.habitaciones + "</dd></div>" : "") +
       (p.banos ? "<div><dt>" + icono("bano") + "Baños</dt><dd>" + String(p.banos).replace(".", ",") + "</dd></div>" : "") +
       '<div class="ancho"><dt>' + icono("mapa") + "Zona</dt><dd>" + esc(zona) + (dest ? ", " + esc(dest.nombre) : "") + "</dd></div>" +
+      (p.horario ? '<div class="ancho"><dt>' + icono("reloj") + "Horario</dt><dd>" + esc(p.horario) + "</dd></div>" : "") +
+      (p.estadia_minima ? '<div class="ancho"><dt>' + icono("calendario") + "Estadía mínima</dt><dd>" + esc(p.estadia_minima) + "</dd></div>" : "") +
       (cat.nombre ? '<div class="ancho dato-cat"><dt>Categoría</dt><dd><span class="sello-cat">' + esc(cat.nombre) + "</span></dd>" + (cat.descripcion ? "<p>" + esc(cat.descripcion) + "</p>" : "") + "</div>" : "") +
       "</dl>";
 
