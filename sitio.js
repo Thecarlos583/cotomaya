@@ -307,11 +307,12 @@
     /* Redes: solo las que tengan enlace */
     var redes = CFG.redes || {}, nombres = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube" };
     $$("[data-redes]").forEach(function (caja) {
+      if ($("[data-red]", caja)) return; /* el generador ya las escribió en el HTML */
       Object.keys(redes).forEach(function (k) {
         if (!redes[k]) return;
         var a = document.createElement("a");
         a.href = redes[k]; a.target = "_blank"; a.rel = "noopener noreferrer";
-        a.innerHTML = icono(k === "instagram" ? "instagram" : "globo") + "<span>" + esc(nombres[k] || k) + "</span>";
+        a.innerHTML = icono(k === "instagram" || k === "facebook" ? k : "globo") + "<span>" + esc(nombres[k] || k) + "</span>";
         caja.appendChild(a);
       });
     });
