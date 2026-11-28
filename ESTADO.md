@@ -9,6 +9,10 @@
 - 27-11: `Paginas_webs/cotomaya` quedó como redirecciones página por página al dominio (con su ?id=), noindex; se borraron sus fotos y datos.
 - 27-11: revisada en línea en 375 px y 1440 px: portada, hospedajes (filtro Apartamentos: de 21 a 6), ficha P32 y contacto. Sin desborde, sin fotos rotas, WhatsApp correctos.
 
+- 28-11 (prompt 34i): Casa C20 en Chichiriviche (10 fotos, 3 videos sin personas, horario y estadía mínima nuevos en la ficha, sin categoría). Apartamento P32 pasa a Condo DA32 privado, sin VIP (id apartamento-da32; propiedad.html?id=apartamento-p32 redirige por `ids_anteriores`). Villa A12 con 3 habitaciones + mezzanina (`habitaciones_extra`). Cada propiedad tiene su página propia `<id>.html` con Open Graph y foto 1200x630 en fotos/compartir/; botón Compartir (menú del teléfono o copia el enlace). Fichas con "Ver disponibilidad" (fijo abajo en el teléfono) y bloque "Dónde reservar": plataformas primero y WhatsApp después; sin botón flotante en hospedajes y fichas; las tarjetas dicen "Ver disponibilidad" y llevan a ese bloque. Redes Instagram y Facebook en pie, Contacto y sameAs. Regreso: etiqueta `antes-de-34i`.
+
 ## Pendiente
+- Categoría de la Casa C20 y del Condo DA32 (quedaron sin categoría; la consola avisa, no rompe nada).
+- A12 (Villa): la casa se vendió; después del 28-12 la clienta dice si sigue o se saca (`"activa": false`).
 - Aviso en la consola que ya existía: Casa en Adícora, Hacienda en Yaracuy y Posada RB40 no tienen `categoria` en propiedades.json (falta que la clienta diga cuál).
 - Aviso legal y Términos de reserva siguen en borrador hasta que la clienta mande sus datos.
