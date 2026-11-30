@@ -1634,5 +1634,75 @@
       "stay": ""
     },
     "ubicacion_maps": ""
+  },
+  {
+    "id": "posada-suites-tucacas",
+    "nombre": "Suites Confort & Desayuno | Hospedaje con desayuno criollo incluido en Tucacas",
+    "codigo": "",
+    "linea": "Hospedaje con desayuno criollo incluido en Tucacas",
+    "tipo": "posada",
+    "categoria": "",
+    "ambito": "nacional",
+    "destino": "venezuela",
+    "zona": "tucacas",
+    "destacada": false,
+    "activa": true,
+    "capacidad": 105,
+    "habitaciones": 37,
+    "banos": 0,
+    "resumen": "Hospedaje con desayuno criollo incluido, dos piscinas y muelle para salir a las islas.",
+    "descripcion": "Hospedaje en Tucacas con desayuno criollo incluido, ideal para familias, grupos, viajeros y excursiones que vienen a disfrutar de las playas y los cayos del Parque Nacional Morrocoy.\nCuenta con piscina principal, piscina en terraza con vista al mar y muelle con acceso para salir a las islas. Está en una zona céntrica, cerca de restaurantes, panaderías y comercios.\nHabitaciones: 37 en total. 7 triples, con una cama matrimonial y una individual; 18 matrimoniales, y 12 cuádruples, con dos camas queen. Capacidad para hasta 105 huéspedes.",
+    "incluye": [
+      "Desayuno criollo incluido",
+      "Planta eléctrica total",
+      "Habitaciones con aire acondicionado",
+      "TV por cable y wifi",
+      "Piscina principal",
+      "Piscina en terraza con vista al mar",
+      "Muelle con acceso para salidas a las islas",
+      "Estacionamiento",
+      "Ubicación céntrica, cerca de restaurantes, panaderías y licorerías"
+    ],
+    "nota": "",
+    "fotos": [
+      {
+        "archivo": "posada-suites-tucacas/01.webp",
+        "alt": "Habitación con dos camas y toallas de colores"
+      },
+      {
+        "archivo": "posada-suites-tucacas/02.webp",
+        "alt": "Habitación matrimonial con pared naranja"
+      },
+      {
+        "archivo": "posada-suites-tucacas/03.webp",
+        "alt": "Restaurante con ventanales"
+      },
+      {
+        "archivo": "posada-suites-tucacas/04.webp",
+        "alt": "Desayuno criollo servido en la mesa"
+      },
+      {
+        "archivo": "posada-suites-tucacas/05.webp",
+        "alt": "Habitación con espejo y toallas"
+      },
+      {
+        "archivo": "posada-suites-tucacas/06.webp",
+        "alt": "Recepción con flores"
+      },
+      {
+        "archivo": "posada-suites-tucacas/07.webp",
+        "alt": "Comedor amplio con ventanales"
+      },
+      {
+        "archivo": "posada-suites-tucacas/08.webp",
+        "alt": "Terraza al atardecer con vista al mar"
+      }
+    ],
+    "videos": [],
+    "enlaces": {
+      "airbnb": "",
+      "stay": ""
+    },
+    "ubicacion_maps": ""
   }
 ]
