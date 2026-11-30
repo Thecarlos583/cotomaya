@@ -162,8 +162,8 @@
     d.hayEjemplo = d.propiedades.concat(d.tours).some(function (x) { return x.ejemplo === true; });
     return d;
   }
-  /* embarcaciones.json: [ { id, nombre, tipo, capacidad, descripcion, incluye, horario, salida, zona, mensaje, fotos, videos } ]
-     horario, salida y mensaje son opcionales: si faltan, no se muestran (y el mensaje sale de config.mensajes.embarcacion) */
+  /* embarcaciones.json: [ { id, nombre, tipo, capacidad, descripcion, incluye, horario, salida, recorrido, opcional, zona, mensaje, fotos, videos } ]
+     horario, salida, recorrido, opcional y mensaje son opcionales: si faltan, no se muestran (y el mensaje sale de config.mensajes.embarcacion) */
   function validarBarcos(lista_) {
     var vistos = {};
     return lista(lista_).filter(function (b, i) {
@@ -1648,6 +1648,8 @@
     var lineas = [];
     if (b.horario) lineas.push(["reloj", "Horario", b.horario]);
     if (b.salida) lineas.push(["ancla", "Salida", b.salida]);
+    if (b.recorrido) lineas.push(["mapa", "Recorrido", b.recorrido]);
+    if (b.opcional) lineas.push(["info", "Opcional", b.opcional]);
     var lineasHtml = lineas.length ? '<ul class="barco-lineas">' + lineas.map(function (l) { return "<li>" + icono(l[0]) + "<span><b>" + esc(l[1]) + "</b> " + esc(l[2]) + "</span></li>"; }).join("") + "</ul>" : "";
     var conIconos = b.incluye.some(function (x) { return x.icono; });
     var incluyeHtml = !b.incluye.length ? "" : !conIconos ? listaCheck(b.incluye.map(function (x) { return x.texto; })) :
