@@ -685,6 +685,8 @@
     if (!p) {
       var nueva = d.propiedades.filter(function (x) { return lista(x.ids_anteriores).indexOf(id) > -1; })[0];
       if (nueva) { location.replace(fichaUrl(nueva) + location.hash); return; }
+      /* Retiradas a pedido de la clienta (config.propiedades_retiradas): a la lista de hospedajes */
+      if (id && lista(CFG.propiedades_retiradas).indexOf(id) > -1) { location.replace("hospedajes.html"); return; }
     }
     if (p && !caja.getAttribute("data-id") && FICHAS.indexOf(p.id) > -1) { location.replace(fichaUrl(p) + location.hash); return; }
     if (!p) {
@@ -1659,7 +1661,14 @@
       '<div class="tarjeta-texto"><h3>' + esc(b.nombre) + "</h3>" + (b.descripcion ? '<p class="tarjeta-resumen">' + esc(b.descripcion) + "</p>" : "") +
       (datos.length ? '<p class="tarjeta-datos">' + datos.join("") + "</p>" : "") + lineasHtml + incluyeHtml + tarifa() +
       '<div class="tarjeta-acciones">' + botonWa("Consultar disponibilidad", mensaje, "boton-reserva") + "</div>" +
-      "</div></article>";
+      opinionesNautica() + "</div></article>";
+  }
+  /* Opiniones en Google de los tours náuticos (config.opiniones_nautica), al final de cada tarjeta. Sin estrellas ni números */
+  function opinionesNautica() {
+    var u = CFG.opiniones_nautica;
+    if (!u || !/^https:\/\//.test(u)) return "";
+    return '<p class="opiniones-google"><span>Vea las opiniones de nuestros tours náuticos en Google</span>' +
+      '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + icono("google") + "Ver en Google</a></p>";
   }
   function pintarBarcos(d) {
     $$("[data-embarcaciones]").forEach(function (caja) {

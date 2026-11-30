@@ -10,7 +10,7 @@
   "redes": {
     "instagram": "https://www.instagram.com/cotomaya/",
     "facebook": "https://www.facebook.com/Cotomaya/",
-    "tiktok": "",
+    "tiktok": "https://www.tiktok.com/@cotomayaviaja",
     "youtube": ""
   },
   "logo": "img/logo-cotomaya-160.webp",
@@ -87,5 +87,9 @@
   "video_tv": {
     "archivo": "fotos/tours/comercial-tv.mp4",
     "portada": "fotos/tours/comercial-tv.webp"
-  }
+  },
+  "propiedades_retiradas": [
+    "posada-rb40"
+  ],
+  "opiniones_nautica": "https://share.google/yaQnocV5hFJuTMTTt"
 }

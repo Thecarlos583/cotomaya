@@ -1258,6 +1258,15 @@ h3 { font-size: 1.65rem; }
 .yates-cabeza-texto p { margin-top: 8px; font-weight: 600; }
 .yates-cabeza-texto .yates-horario { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; max-width: 34em; font-size: .95rem; color: var(--dorado-claro); }
 .yates-horario .ic { flex: none; margin-top: 2px; }
+/* Opiniones en Google de los tours náuticos (config.opiniones_nautica): línea + botón de texto, sin estrellas */
+.opiniones-google { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 12px 0 0; font-size: .94rem; line-height: 1.45; color: var(--azul-medio); }
+.yates-cabeza-texto .opiniones-google { color: var(--texto); font-weight: 600; }
+.opiniones-google a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 600; color: var(--dorado-claro); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .18s ease, text-decoration-color .18s ease; }
+.opiniones-google a .ic { flex: none; width: 18px; height: 18px; color: var(--dorado); }
+.tarjeta-barco .opiniones-google { margin-top: 4px; padding-top: 10px; border-top: 1px solid rgba(207,227,226,.18); font-size: .9rem; }
+.tarjeta-barco .opiniones-google a { color: var(--dorado-oscuro); }
+@media (hover: hover) { .opiniones-google a:hover { color: var(--coral-oscuro); text-decoration-thickness: 2px; } }
+.opiniones-google a:active { color: var(--coral-suave); }
 .rejilla-barcos { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 .tarjeta-barco .tarjeta-foto { aspect-ratio: 1 / 1; }
 .t-video { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; background: var(--hondo); }
