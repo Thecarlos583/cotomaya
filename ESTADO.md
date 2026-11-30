@@ -13,6 +13,7 @@
 
 - 30-11 (prompt 34j, primera tanda): Posada RB40 retirada a pedido de la clienta (sale de hospedajes, datos y sitemap; `posada-rb40.html` y `propiedad.html?id=posada-rb40` llevan a hospedajes por `config.propiedades_retiradas`; fotos guardadas fuera de lo publicado en `fotos-originales/posada-rb40-retirada`; en codigos.md marcada RETIRADA). Opiniones en Google de los tours náuticos (`config.opiniones_nautica`): línea + "Ver en Google" en la cabecera de Yates y lanchas y al final de cada embarcación. TikTok @cotomayaviaja en pie, Contacto y sameAs. VERSION 20261130a. Regreso: etiqueta `antes-de-34j`.
 - 30-11 (prompt 34j, segunda tanda): hospedaje nuevo Suites Confort & Desayuno en Tucacas (posada, 37 habitaciones, hasta 105 huéspedes, 8 fotos; la foto del restaurante se recortó porque tenía letras en el vidrio; reserva solo por WhatsApp). Lancha deportiva verde (bloque nuevo: la "Lancha deportiva" que ya estaba es la blanca con toldo azul). Yate de 34 pies después del Sundancer 42 (el Carver 42 queda después, antes de las lanchas). Embarcaciones aceptan `recorrido` y `opcional`. Fotos originales en fotos-originales/ (no se publican). VERSION 20261130b.
+- 30-11: 5 fotos más del hospedaje de Tucacas (13 en total), al final de la galería; en la fachada se tapó el logo del lugar con un parche de la misma pared. Dos fotos de piscina tienen niños bañándose.
 
 ## Pendiente
 - Suites Confort & Desayuno (posada-suites-tucacas): falta código y categoría.
