@@ -103,6 +103,90 @@
     "videos": []
   },
   {
+    "id": "yate-34-pies",
+    "nombre": "Yate de 34 pies",
+    "tipo": "yate",
+    "capacidad": "",
+    "descripcion": "Tour privado por el Parque Nacional Morrocoy.",
+    "incluye": [
+      {
+        "texto": "Capitán",
+        "corto": "Capitán",
+        "icono": "timon"
+      },
+      {
+        "texto": "Baño",
+        "corto": "Baño",
+        "icono": "bano"
+      },
+      {
+        "texto": "Camarote",
+        "corto": "Camarote",
+        "icono": "cama"
+      },
+      {
+        "texto": "Aire acondicionado",
+        "corto": "Aire",
+        "icono": "aire"
+      },
+      {
+        "texto": "TV",
+        "corto": "TV",
+        "icono": "tv"
+      },
+      {
+        "texto": "WiFi",
+        "corto": "WiFi",
+        "icono": "wifi"
+      },
+      {
+        "texto": "Parrillera",
+        "corto": "Parrillera",
+        "icono": "parrilla"
+      }
+    ],
+    "horario": "",
+    "salida": "Morrocoy, marina privada",
+    "zona": "cayos de Morrocoy",
+    "mensaje": "Hola Cotomaya, quiero información del yate de 34 pies para un tour privado por Morrocoy",
+    "fotos": [
+      {
+        "archivo": "yate-34-pies/01.webp",
+        "alt": "El yate de 34 pies con toldo azul sobre agua turquesa"
+      },
+      {
+        "archivo": "yate-34-pies/02.webp",
+        "alt": "El yate amarrado al muelle de la marina"
+      },
+      {
+        "archivo": "yate-34-pies/03.webp",
+        "alt": "Popa con asientos en U bajo el toldo"
+      },
+      {
+        "archivo": "yate-34-pies/04.webp",
+        "alt": "Puesto de mando con vista al mar"
+      },
+      {
+        "archivo": "yate-34-pies/05.webp",
+        "alt": "Salón con sofá de cuero y TV"
+      },
+      {
+        "archivo": "yate-34-pies/06.webp",
+        "alt": "Comedor con mesa de madera"
+      },
+      {
+        "archivo": "yate-34-pies/07.webp",
+        "alt": "Camarote con cama doble"
+      },
+      {
+        "archivo": "yate-34-pies/08.webp",
+        "alt": "Baño con ducha"
+      }
+    ],
+    "videos": [],
+    "recorrido": "Cayo Sombrero, Pescadores, Bajo Tucupido, Bajo Caimán y Los Juanes."
+  },
+  {
     "id": "yate-flybridge",
     "nombre": "Yate Sedan Bridge Carver 42",
     "tipo": "yate",
@@ -224,5 +308,63 @@
         "portada": "lancha-deportiva/video-2.webp"
       }
     ]
+  },
+  {
+    "id": "lancha-deportiva-verde",
+    "nombre": "Lancha deportiva verde",
+    "tipo": "lancha deportiva",
+    "capacidad": "4 a 5",
+    "descripcion": "Tour por el Parque Nacional Morrocoy desde Tucacas.",
+    "incluye": [
+      {
+        "texto": "Toldo de lona",
+        "corto": "Toldo",
+        "icono": "sol"
+      },
+      {
+        "texto": "Techo",
+        "corto": "Techo",
+        "icono": "casa"
+      },
+      {
+        "texto": "Salvavidas",
+        "corto": "Salvavidas",
+        "icono": "salvavidas"
+      },
+      {
+        "texto": "Capitán",
+        "corto": "Capitán",
+        "icono": "timon"
+      }
+    ],
+    "horario": "9:00 a. m. a 5:00 p. m.",
+    "salida": "Tucacas",
+    "zona": "cayos de Morrocoy",
+    "mensaje": "Hola Cotomaya, quiero información de la lancha deportiva verde para un tour por Morrocoy",
+    "fotos": [
+      {
+        "archivo": "lancha-deportiva-verde/01.webp",
+        "alt": "Lancha deportiva verde anclada en agua cristalina"
+      },
+      {
+        "archivo": "lancha-deportiva-verde/02.webp",
+        "alt": "Lancha verde de frente, con su techo y los manglares"
+      },
+      {
+        "archivo": "lancha-deportiva-verde/03.webp",
+        "alt": "Lancha verde de lado frente al cayo"
+      },
+      {
+        "archivo": "lancha-deportiva-verde/04.webp",
+        "alt": "Cubierta de la lancha vista desde la proa"
+      },
+      {
+        "archivo": "lancha-deportiva-verde/05.webp",
+        "alt": "Asientos y timón de la lancha frente a la playa"
+      }
+    ],
+    "videos": [],
+    "recorrido": "Cayo Sombrero, Pescadores, Bajo Tucupido, Bajo Caimán y la tarde en Los Juanes.",
+    "opcional": "Wifi, parrillera, alimentos y bebidas, y pastel de cumpleaños. Se coordina aparte."
   }
 ]
