@@ -862,6 +862,65 @@
     if (location.hash === "#donde-reservar") requestAnimationFrame(function () { bloque.scrollIntoView({ block: "start" }); });
   }
 
+  /* ---- Compartir la web (2/12/2026, pedido de María): botón en la cabecera, el pie y Quiénes somos ----
+     En el teléfono abre el menú propio del equipo (WhatsApp, Instagram, Facebook...).
+     En la computadora, o si el equipo no tiene ese menú, abre la hoja con las redes y Copiar enlace. */
+  function compartirWeb() {
+    var dlg = $("[data-hoja-compartir]");
+    if (!dlg) return;
+    var tactil = window.matchMedia("(pointer: coarse)").matches, desde = null, datos = null;
+    function direccion(sitio) {
+      if (sitio) { var raiz = $('link[rel="canonical"]'); return raiz ? raiz.href.replace(/[^/]*$/, "") : location.origin + "/"; }
+      var can = $('link[rel="canonical"]');
+      /* propiedad.html?id= y destino.html?id= no llevan canónica: se comparte la dirección con su id */
+      return can ? can.href : location.href.split("#")[0];
+    }
+    function titulo() { return document.title.replace(/\s*·\s*/, " · "); }
+    function armar(url, tit) {
+      var u = encodeURIComponent(url), tx = encodeURIComponent(tit);
+      var enl = {
+        whatsapp: "https://wa.me/?text=" + encodeURIComponent(tit + " " + url),
+        facebook: "https://www.facebook.com/sharer/sharer.php?u=" + u,
+        x: "https://x.com/intent/post?text=" + tx + "&url=" + u,
+        telegram: "https://t.me/share/url?url=" + u + "&text=" + tx,
+        correo: "mailto:?subject=" + tx + "&body=" + encodeURIComponent(tit + "\n" + url)
+      };
+      $$("[data-hc]", dlg).forEach(function (a) { var k = a.getAttribute("data-hc"); if (enl[k]) a.href = enl[k]; });
+      $("[data-hc-url]", dlg).textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    }
+    function abrir(b) {
+      desde = b;
+      datos = { title: titulo(), url: direccion(b && b.hasAttribute("data-compartir-sitio")) };
+      armar(datos.url, datos.title);
+      $("[data-hc-mas]", dlg).hidden = !navigator.share;
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      document.documentElement.classList.add("hoja-abierta");
+    }
+    function cerrar() { if (dlg.close) dlg.close(); else { dlg.removeAttribute("open"); alCerrar(); } }
+    function alCerrar() {
+      document.documentElement.classList.remove("hoja-abierta");
+      if (desde && desde.focus) desde.focus();
+    }
+    dlg.addEventListener("close", alCerrar);
+    $("[data-hc-cerrar]", dlg).addEventListener("click", cerrar);
+    dlg.addEventListener("click", function (ev) { if (ev.target === dlg) cerrar(); }); /* tocar fuera cierra */
+    $("[data-hc-copiar]", dlg).addEventListener("click", function () {
+      copiar(datos.url).then(function () { avisoCorto("Enlace copiado"); }, function () { avisoCorto("No se pudo copiar el enlace"); });
+    });
+    $("[data-hc-mas]", dlg).addEventListener("click", function () {
+      navigator.share(datos).then(cerrar, function () {});
+    });
+    $$("[data-hc]", dlg).forEach(function (a) { a.addEventListener("click", function () { setTimeout(cerrar, 60); }); });
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-compartir-web]"); if (!b) return;
+      if (tactil && navigator.share) {
+        var d = { title: titulo(), url: direccion(b.hasAttribute("data-compartir-sitio")) };
+        navigator.share(d).catch(function (err) { if (!err || err.name !== "AbortError") abrir(b); });
+      } else abrir(b);
+    });
+  }
+  safe(compartirWeb);
+
   /* Comercial de TV en Tours (config.video_tv): el video se pide recién al tocar play */
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-video-tv]"); if (!b) return;

@@ -1551,3 +1551,109 @@ h3 { font-size: 1.65rem; }
 @media (prefers-reduced-motion: reduce) {
   .ver-dispo, .aviso-corto, .compartir { transition: none; }
 }
+
+/* ================================================================
+   2/12/2026: Quiénes somos (foto de María) y Compartir la web
+   ================================================================ */
+/* Botón Compartir de la cabecera: en el teléfono va a la derecha del logo; en la computadora, antes de Reservar */
+.cab-acciones { position: absolute; right: calc(var(--margen) - 8px); top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 12px; }
+.compartir-cab { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid rgba(240, 212, 154, .45); border-radius: 50%; background: transparent; color: var(--dorado-claro); cursor: pointer; transition: background-color .18s ease, border-color .18s ease, transform .15s ease; }
+.cabecera-fila { position: relative; }
+.compartir-cab:hover { background: rgba(255, 255, 255, .08); border-color: var(--dorado); }
+.compartir-cab:active { transform: scale(.94); }
+.compartir-cab:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+html:not(.js) [data-compartir-web] { display: none; }
+.compartir-pie { margin-top: 16px; color: var(--blanco); border-color: rgba(240, 212, 154, .45); }
+@media (min-width: 900px) {
+  .cab-acciones { position: static; transform: none; }
+}
+
+/* Hoja de compartir: sube desde abajo en el teléfono, modal en la computadora (como la de Viajes) */
+.hoja-compartir { position: fixed; inset: auto 0 0 0; width: 100%; max-width: 100%; margin: 0; padding: 0; border: 0; border-radius: 26px 26px 0 0; background: var(--fondo); color: var(--texto); box-shadow: 0 -10px 40px rgba(4, 30, 38, .35); }
+.hoja-compartir[open] { animation: hoja-sube .3s cubic-bezier(.2, .8, .2, 1); }
+.hoja-compartir::backdrop { background: rgba(10, 53, 64, .62); backdrop-filter: blur(3px); }
+.hc-caja { padding: 0 var(--margen) calc(20px + env(safe-area-inset-bottom)); }
+.hc-tope { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0 6px; }
+.hc-tope h2 { font-size: 1.6rem; line-height: 1.1; }
+.hc-url { margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: var(--tarjeta); color: var(--azul-medio); font-size: .9rem; overflow-wrap: anywhere; }
+.hc-redes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hc-red { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 88px; padding: 12px 6px; border: 1.5px solid transparent; border-radius: 18px; background: var(--tarjeta); color: var(--texto); font: 600 .88rem/1.15 var(--cuerpo); text-align: center; text-decoration: none; cursor: pointer; transition: background-color .18s ease, border-color .18s ease, transform .15s ease; }
+.hc-red .ic { color: var(--dorado-claro); }
+.hc-red[data-hc="whatsapp"] .ic { color: #25D366; }
+.hc-red:hover { background: var(--azul-claro); border-color: var(--dorado); }
+.hc-red:active { transform: scale(.96); }
+.hc-red:focus-visible { outline: 3px solid var(--dorado); outline-offset: 2px; }
+.hc-red[hidden] { display: none; }
+.hc-nota { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; font-size: .88rem; color: var(--azul-medio); }
+.hc-nota .ic { flex: none; margin-top: 1px; color: var(--dorado-claro); }
+@media (min-width: 900px) {
+  .hoja-compartir { inset: 0; margin: auto; width: min(520px, calc(100vw - 48px)); height: fit-content; border-radius: 26px; }
+  .hoja-compartir[open] { animation: hoja-aparece .26s cubic-bezier(.2, .8, .2, 1); }
+  .hc-caja { padding: 8px 28px 28px; }
+}
+
+/* Quiénes somos */
+.qs-portada { position: relative; background: var(--primario); color: var(--blanco); padding: 26px 0 84px; overflow: hidden; isolation: isolate; }
+.qs-portada::before { content: ""; position: absolute; z-index: -1; width: 620px; height: 620px; right: -260px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(31, 127, 137, .55), rgba(31, 127, 137, 0) 68%); }
+.qs-rejilla { display: grid; gap: 30px; }
+.qs-foto { position: relative; margin: 0 6px 0 0; }
+/* Marco dorado corrido detrás de la foto, como el filete de una carta náutica */
+.qs-foto::before { content: ""; position: absolute; inset: 12px -10px -12px 12px; border: 1px solid rgba(212, 168, 81, .7); border-radius: 30px; }
+.qs-foto img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; border-radius: 28px; box-shadow: 0 24px 50px rgba(4, 30, 38, .38); }
+.qs-firma { position: absolute; left: 14px; bottom: 14px; display: grid; gap: 2px; margin: 0; padding: 12px 18px 13px; border-radius: 18px; background: rgba(15, 69, 82, .86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(240, 212, 154, .35); }
+.qs-firma strong { font-family: var(--titulo); font-style: italic; font-weight: 600; font-size: 2rem; line-height: 1; color: var(--dorado-claro); }
+.qs-firma span { font-size: .86rem; font-weight: 600; letter-spacing: .01em; }
+.qs-antetitulo { margin: 0 0 10px; font-size: .82rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dorado-claro); }
+.qs-texto h1 { font-size: clamp(2.6rem, 12vw, 4.6rem); }
+.qs-lead { margin-top: 12px; font-family: var(--titulo); font-size: 1.5rem; line-height: 1.2; color: var(--dorado-claro); }
+.qs-texto > p:not(.qs-antetitulo):not(.qs-lead) { margin-top: 14px; max-width: 36em; }
+.qs-texto .botones { margin-top: 24px; align-items: center; }
+.qs-texto .compartir { color: var(--blanco); }
+
+.qs-tarjetas { display: grid; gap: 12px; }
+.qs-tarjeta { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: stretch; min-height: 112px; padding: 8px; border-radius: 22px; background: var(--tarjeta); color: var(--texto); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.qs-tarjeta-foto { overflow: hidden; border-radius: 16px; background: var(--primario); }
+.qs-tarjeta-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.qs-tarjeta-texto { display: grid; align-content: center; gap: 4px; padding: 6px 8px 6px 0; min-width: 0; }
+.qs-tarjeta-texto strong { font-family: var(--titulo); font-size: 1.45rem; line-height: 1.05; }
+.qs-tarjeta-texto small { font-size: .9rem; line-height: 1.35; color: var(--azul-medio); }
+.qs-ir { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-weight: 600; font-size: .92rem; color: var(--dorado-oscuro); }
+.qs-tarjeta:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+.qs-tarjeta:active { transform: scale(.985); }
+
+.qs-compartir { display: grid; gap: 16px; justify-items: start; padding: 26px; border-radius: 26px; border: 1px solid rgba(212, 168, 81, .55); background: linear-gradient(135deg, var(--tarjeta), var(--fondo)); }
+.qs-compartir-ic { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--dorado); color: var(--dorado-claro); }
+.qs-compartir h2 { font-size: clamp(1.9rem, 7vw, 2.6rem); }
+.qs-compartir p { margin-top: 8px; max-width: 34em; }
+
+@media (min-width: 900px) {
+  .qs-portada { padding: 70px 0 130px; }
+  .qs-rejilla { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 72px; align-items: center; }
+  .qs-foto { max-width: 500px; margin: 0; }
+  .qs-firma { left: -22px; bottom: 36px; padding: 14px 22px; }
+  .qs-firma strong { font-size: 2.4rem; }
+  .qs-lead { font-size: 1.8rem; }
+  .qs-tarjetas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .qs-tarjeta { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding: 10px; }
+  .qs-tarjeta-foto { aspect-ratio: 4 / 3; }
+  .qs-tarjeta-texto { align-content: start; padding: 10px 8px 8px; }
+  .qs-tarjeta:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(4, 30, 38, .3); }
+  .qs-tarjeta:hover .qs-tarjeta-foto img { transform: scale(1.04); }
+  .qs-tarjeta:hover .qs-ir .ic { transform: translateX(3px); }
+  .qs-ir .ic { transition: transform .2s ease; }
+  .qs-compartir { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 34px 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .compartir-cab, .hc-red, .qs-tarjeta, .qs-tarjeta-foto img, .qs-ir .ic { transition: none; }
+  .hoja-compartir[open] { animation: none; }
+}
+/* Con "Nosotros" y Compartir el menú suma 7 enlaces: nunca se parte en dos líneas; entre 900 y 1199 px el logo va sin el texto */
+.menu a { white-space: nowrap; }
+.hc-red[data-hc-mas] { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; min-height: 52px; gap: 10px; }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .cabecera .marca-texto { display: none; }
+  .menu { gap: 14px; }
+  .menu a { font-size: .9rem; }
+  .cab-acciones { gap: 10px; }
+  .boton-menu { padding: 8px 18px; }
+}
