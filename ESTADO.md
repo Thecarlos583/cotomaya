@@ -19,7 +19,7 @@
 - 02-12: botón Compartir también en cada hospedaje (al lado de "Ver fotos y detalles", debajo de Ver disponibilidad), dentro de "Dónde reservar" de cada ficha ("Compartir este hospedaje"), en cada yate y lancha ("Compartir este paseo", debajo de Consultar disponibilidad) y en la esquina de cada servicio de Viajes. Cada uno comparte su propio enlace: /villa-g15, /tours#yate-sundancer-42, /viajes#boletos (abre el formulario de ese servicio). VERSION 20261202d.
 
 ## Pendiente
-- Quiénes somos: que María revise el texto (hoy dice "María, al frente de Cotomaya Venezuela" y usa los textos de Nosotros que ya estaban); si quiere su historia propia, se cambia en `datos/textos.json` (claves `qs_*`).
+- Quiénes somos: que María revise el texto (hoy dice "María Eugenia, al frente de Cotomaya Venezuela" y usa los textos de Nosotros que ya estaban); si quiere su historia propia, se cambia en `datos/textos.json` (claves `qs_*`).
 - Suites Confort & Desayuno (posada-suites-tucacas): falta código y categoría.
 - Yate de 34 pies: falta capacidad y horario (hoy no se muestran).
 - Categoría de la Casa C20 y del Condo DA32 (quedaron sin categoría; la consola avisa, no rompe nada).
