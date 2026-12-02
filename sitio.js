@@ -235,6 +235,11 @@
   /* Cada propiedad tiene su página propia (<id>.html, con su título y su foto al compartirla).
      El generador anota en <body data-fichas> cuáles existen; si falta alguna, se usa propiedad.html?id= */
   var FICHAS = (document.body.getAttribute("data-fichas") || "").split(" ").filter(Boolean);
+  /* Botón Compartir de una tarjeta (2/12/2026): comparte su propio enlace limpio (ruta sin ".html") */
+  function botonCompartir(ruta, titulo, clase, texto) {
+    return '<button type="button" class="' + (texto ? "compartir" : "compartir-ic") + (clase ? " " + clase : "") + '" data-compartir-web aria-haspopup="dialog" data-compartir-ruta="' + esc(String(ruta).replace(/\.html(?=$|[?#])/, "")) +
+      '" data-compartir-titulo="' + esc(titulo) + '"' + (texto ? "" : ' aria-label="Compartir ' + esc(titulo) + '" title="Compartir"') + ">" + icono("compartir") + (texto ? "<span>" + esc(texto) + "</span>" : "") + "</button>";
+  }
   function fichaUrl(p) { return FICHAS.indexOf(p.id) > -1 ? p.id + ".html" : "propiedad.html?id=" + encodeURIComponent(p.id); }
 
   /* Tarjeta de propiedad: hasta 5 fotos que se deslizan con el dedo (o con flechas en la computadora) */
@@ -262,7 +267,7 @@
       (p.resumen ? '<p class="tarjeta-resumen">' + esc(p.resumen) + "</p>" : "") +
       '<p class="tarjeta-datos">' + datos.join("") + "</p>" +
       '<div class="tarjeta-acciones"><a class="boton boton-reserva" href="' + url + '#donde-reservar">' + icono("calendario") + "<span>Ver disponibilidad</span></a>" +
-      '<a class="enlace tarjeta-ver" href="' + url + '">Ver fotos y detalles' + icono("flecha") + "</a></div>" +
+      '<div class="acciones-sub"><a class="enlace tarjeta-ver" href="' + url + '">Ver fotos y detalles' + icono("flecha") + "</a>" + botonCompartir(url, t[0], "compartir-chico") + "</div></div>" +
       "</div></article>";
   }
   /* Fotos dentro de las tarjetas: los puntos siguen la foto; flechas en la computadora */
@@ -751,6 +756,7 @@
         botonWa("Escribir por WhatsApp", mensaje, "boton-wa") + "</div>"
         : "<p>Escríbanos por WhatsApp con sus fechas y le confirmamos la disponibilidad.</p>" + botonWa("Consultar por WhatsApp", mensaje, "boton-wa")) +
       (p.ubicacion_maps ? '<a class="boton boton-claro" href="' + esc(p.ubicacion_maps) + '" target="_blank" rel="noopener noreferrer">' + icono("mapa") + "<span>Ver en Google Maps</span></a>" : "") +
+      '<button type="button" class="compartir compartir-reserva" data-compartir-web aria-haspopup="dialog">' + icono("compartir") + "<span>Compartir este hospedaje</span></button>" +
       "</aside>";
 
     /* Videos (hasta 5): no se descargan hasta que le dan play */
@@ -876,13 +882,19 @@
     var dlg = $("[data-hoja-compartir]");
     if (!dlg) return;
     var tactil = window.matchMedia("(pointer: coarse)").matches, desde = null, datos = null;
-    function direccion(sitio) {
+    function raizSitio() { var c = $('link[rel="canonical"]'); return c ? c.href.replace(/[^/]*$/, "") : location.origin + "/"; }
+    function direccion(sitio, b) {
+      var ruta = b && b.getAttribute("data-compartir-ruta");
+      if (ruta) return raizSitio() + ruta.replace(/^index(?=$|[?#])/, "");
       if (sitio) { var raiz = $('link[rel="canonical"]'); return raiz ? raiz.href.replace(/[^/]*$/, "") : location.origin + "/"; }
       var can = $('link[rel="canonical"]');
       /* propiedad.html?id= y destino.html?id= no llevan canónica: se comparte la dirección con su id */
       return can ? can.href : location.href.split("#")[0];
     }
-    function titulo() { return document.title.replace(/\s*·\s*/, " · "); }
+    function titulo(b) {
+      var t = b && b.getAttribute("data-compartir-titulo");
+      return t ? t + " · Cotomaya Venezuela" : document.title;
+    }
     function armar(url, tit) {
       var u = encodeURIComponent(url), tx = encodeURIComponent(tit);
       var enl = {
@@ -897,7 +909,7 @@
     }
     function abrir(b) {
       desde = b;
-      datos = { title: titulo(), url: direccion(b && b.hasAttribute("data-compartir-sitio")) };
+      datos = { title: titulo(b), url: direccion(b && b.hasAttribute("data-compartir-sitio"), b) };
       armar(datos.url, datos.title);
       $("[data-hc-mas]", dlg).hidden = !navigator.share;
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
@@ -921,7 +933,7 @@
     document.addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-compartir-web]"); if (!b) return;
       if (tactil && navigator.share) {
-        var d = { title: titulo(), url: direccion(b.hasAttribute("data-compartir-sitio")) };
+        var d = { title: titulo(b), url: direccion(b.hasAttribute("data-compartir-sitio"), b) };
         navigator.share(d).catch(function (err) { if (!err || err.name !== "AbortError") abrir(b); });
       } else abrir(b);
     });
@@ -1160,9 +1172,9 @@
     return true;
   }
   function tarjetaServicio(s) {
-    return '<a class="servicio" href="' + esc(waUrl(msgViaje(s))) + '" target="_blank" rel="noopener noreferrer" data-servicio="' + esc(s.id) + '" id="s-' + esc(s.id) + '">' +
+    return '<div class="servicio-caja"><a class="servicio" href="' + esc(waUrl(msgViaje(s))) + '" target="_blank" rel="noopener noreferrer" data-servicio="' + esc(s.id) + '" id="s-' + esc(s.id) + '">' +
       '<span class="servicio-ic">' + svgViaje(s, 26) + '</span><span class="servicio-texto"><strong>' + esc(s.nombre) + "</strong><small>" + esc(s.descripcion || "") + "</small></span>" +
-      '<span class="servicio-ir">Cotizar' + icono("flecha") + "</span></a>";
+      '<span class="servicio-ir">Cotizar' + icono("flecha") + "</span></a>" + botonCompartir("viajes#" + s.id, s.nombre, "compartir-esquina") + "</div>";
   }
 
   function campoViaje(f) {
@@ -1728,7 +1740,7 @@
       (b.tipo ? '<span class="tarjeta-cat">' + esc(b.tipo.charAt(0).toUpperCase() + b.tipo.slice(1)) + "</span>" : "") + "</div>" +
       '<div class="tarjeta-texto"><h3>' + esc(b.nombre) + "</h3>" + (b.descripcion ? '<p class="tarjeta-resumen">' + esc(b.descripcion) + "</p>" : "") +
       (datos.length ? '<p class="tarjeta-datos">' + datos.join("") + "</p>" : "") + lineasHtml + incluyeHtml + tarifa() +
-      '<div class="tarjeta-acciones">' + botonWa("Consultar disponibilidad", mensaje, "boton-reserva") + "</div>" +
+      '<div class="tarjeta-acciones">' + botonWa("Consultar disponibilidad", mensaje, "boton-reserva") + botonCompartir("tours#" + b.id, b.nombre, "compartir-bajo", "Compartir este paseo") + "</div>" +
       opinionesNautica() + "</div></article>";
   }
   /* Opiniones en Google de los tours náuticos (config.opiniones_nautica), al final de cada tarjeta. Sin estrellas ni números */
@@ -1738,6 +1750,13 @@
     return '<p class="opiniones-google"><span>Vea las opiniones de nuestros tours náuticos en Google</span>' +
       '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + icono("google") + "Ver en Google</a></p>";
   }
+  /* Los enlaces compartidos llevan #id de una tarjeta que se pinta después de cargar los datos: se baja hasta ella al aparecer */
+  function irAlAncla() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!h || !/^[a-z0-9-]+$/.test(h)) return;
+    var el = document.getElementById(h);
+    if (el && el.closest("[data-embarcaciones]")) requestAnimationFrame(function () { el.scrollIntoView({ block: "start" }); });
+  }
   function pintarBarcos(d) {
     $$("[data-embarcaciones]").forEach(function (caja) {
       caja.classList.remove("cargando");
@@ -1745,6 +1764,7 @@
         muyPronto("Muy pronto, yates y lanchas", "Escríbanos y le contamos qué embarcaciones tenemos.", msg("general"));
     });
     videosDiferidos();
+    irAlAncla();
   }
   /* Videos que cargan solo al acercarse a la pantalla. Con ahorro de datos (o movimiento reducido) queda solo la portada */
   function videosDiferidos() {

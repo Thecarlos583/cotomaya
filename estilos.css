@@ -1657,3 +1657,26 @@ html:not(.js) [data-compartir-web] { display: none; }
   .cab-acciones { gap: 10px; }
   .boton-menu { padding: 8px 18px; }
 }
+
+/* Compartir en tarjetas (2/12/2026): botón redondo al lado del botón de reservar, en yates, servicios y fichas */
+/* Debajo del botón de reservar: en hospedajes, "Ver fotos y detalles" a la izquierda y el ícono a la derecha; en yates, "Compartir este paseo" */
+.acciones-sub { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; }
+.acciones-sub .tarjeta-ver { flex: 0 1 auto; margin: 0; white-space: nowrap; gap: 4px; }
+.compartir-chico { width: 44px; min-height: 44px; height: 44px; }
+.tarjeta-acciones .compartir-bajo { justify-self: center; }
+.compartir-ic { flex: none; display: grid; place-items: center; width: 54px; min-height: 54px; padding: 0; border: 1.5px solid var(--linea); border-radius: 999px; background: transparent; color: var(--dorado-claro); cursor: pointer; transition: background-color .18s ease, border-color .18s ease, transform .15s ease; }
+.compartir-ic:hover { background: var(--azul-claro); border-color: var(--dorado); }
+.compartir-ic:active { transform: scale(.94); }
+.compartir-ic:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; }
+.compartir-reserva { justify-self: center; margin-top: 4px; }
+/* Servicios de Viajes: la tarjeta es un enlace; el botón va encima de su esquina, fuera del enlace */
+.servicio-caja { position: relative; display: grid; min-width: 0; }
+.servicio-caja > .servicio { padding-right: 64px; }
+.compartir-esquina { position: absolute; top: 12px; right: 12px; width: 44px; min-height: 44px; height: 44px; background: var(--primario); border-color: rgba(240, 212, 154, .4); transition: background-color .18s ease, border-color .18s ease, transform .2s ease; }
+@media (min-width: 900px) {
+  .servicio-caja > .servicio { padding-right: 26px; }
+  .servicio-caja:has(.servicio:hover) .compartir-esquina { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .compartir-ic, .compartir-esquina { transition: none; }
+}
