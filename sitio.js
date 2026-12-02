@@ -7,6 +7,13 @@
   function safe(f) { try { f(); } catch (err) { if (window.console) console.warn(err); } }
   var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PAGINA = document.body.getAttribute("data-pagina") || "";
+  /* Barra de direcciones sin ".html" (2/12/2026): en el dominio /quienes-somos abre lo mismo que /quienes-somos.html,
+     así el enlace que se copia del navegador sale limpio. En el equipo (localhost o archivo) no se toca. */
+  safe(function () {
+    if (location.protocol.indexOf("http") !== 0 || /^(localhost|127\.|\[::1\]|$)/.test(location.hostname)) return;
+    var p = location.pathname, n = p.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+    if (n !== p) history.replaceState(history.state, "", n + location.search + location.hash);
+  });
 
   /* ------------------------------------------------------------ utilidades */
   function esc(t) {
