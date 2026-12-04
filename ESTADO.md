@@ -20,6 +20,8 @@
 
 - 04-12 (material nuevo de María, carpeta Escritorio\cotomaya): 4 hospedajes: Villa SG33 (33 personas, 6 cabañas, solo WhatsApp), Villa GL22 (22, Sanare, Airbnb), Casa C10 (12, Sanare, Airbnb, fotos del anuncio) y Casa M15 (13, Chichiriviche, Airbnb, fotos del anuncio). 10 fotos cada uno. 4 lanchas: azul pet friendly (7, con video de 19 s sin personas), beige (8), con salida por Chichiriviche (8) y Aquanauti 21 (9). Ícono de huella para mascotas. VERSION 20261204a. Códigos nuevos en codigos.md.
 
+- 04-12: Casa M8 (Santa Marta) pasa de VIP a Standard: María dice que no es VIP porque no tiene piscina.
+
 ## Pendiente
 - 04-12, preguntar a María: SG33 zona exacta (se puso Sanare), enlace de Airbnb si tiene y fotos de las habitaciones; GL22 capacidad (se puso 22; Airbnb dice 16+ y su texto hasta 27); M15 fotos de habitaciones, baños y piscina, y número de baños (no se muestra); C10 su Airbnb dice 1 habitación y 1 baño y el texto 4 habitaciones (corregirlo allá); lancha de Chichiriviche: su texto decía "desde Tucacas", se puso Chichiriviche; confirmar nombres de las lanchas; video de la Aquanauti no se subió (sale con pasajeros).
 - Quiénes somos: que María revise el texto (hoy dice "María Eugenia, al frente de Cotomaya Venezuela" y usa los textos de Nosotros que ya estaban); si quiere su historia propia, se cambia en `datos/textos.json` (claves `qs_*`).
