@@ -366,5 +366,239 @@
     "videos": [],
     "recorrido": "Cayo Sombrero, Pescadores, Bajo Tucupido, Bajo Caimán y la tarde en Los Juanes.",
     "opcional": "Wifi, parrillera, alimentos y bebidas, y pastel de cumpleaños. Se coordina aparte."
+  },
+  {
+    "id": "lancha-deportiva-azul",
+    "nombre": "Lancha deportiva azul",
+    "tipo": "lancha deportiva",
+    "capacidad": "7",
+    "descripcion": "Tour pet friendly por el Parque Nacional Morrocoy desde Tucacas.",
+    "incluye": [
+      {
+        "texto": "Se aceptan mascotas",
+        "corto": "Mascotas",
+        "icono": "mascota"
+      },
+      {
+        "texto": "Toldo de lona",
+        "corto": "Toldo",
+        "icono": "sol"
+      },
+      {
+        "texto": "Techo",
+        "corto": "Techo",
+        "icono": "casa"
+      },
+      {
+        "texto": "Salvavidas",
+        "corto": "Salvavidas",
+        "icono": "salvavidas"
+      },
+      {
+        "texto": "Capitán",
+        "corto": "Capitán",
+        "icono": "timon"
+      }
+    ],
+    "horario": "9:00 a. m. a 5:00 p. m.",
+    "salida": "Tucacas",
+    "zona": "cayos de Morrocoy",
+    "mensaje": "Hola Cotomaya, quiero información de la lancha deportiva azul para un tour por Morrocoy",
+    "fotos": [
+      {
+        "archivo": "lancha-deportiva-azul/01.webp",
+        "alt": "Lancha azul con techo junto a la orilla en agua turquesa"
+      },
+      {
+        "archivo": "lancha-deportiva-azul/02.webp",
+        "alt": "Lancha azul vista de frente en la playa"
+      },
+      {
+        "archivo": "lancha-deportiva-azul/03.webp",
+        "alt": "Lancha azul de lado sobre la arena blanca"
+      }
+    ],
+    "videos": [
+      {
+        "archivo": "lancha-deportiva-azul/video-1.mp4",
+        "portada": "lancha-deportiva-azul/video-1.webp"
+      }
+    ],
+    "recorrido": "Cayo Sombrero, Pescadores, Bajo Tucupido, Bajo Caimán y la tarde en Los Juanes.",
+    "opcional": "Wifi, parrillera, alimentos y bebidas, y pastel de cumpleaños. Se coordina aparte."
+  },
+  {
+    "id": "lancha-deportiva-beige",
+    "nombre": "Lancha deportiva beige",
+    "tipo": "lancha deportiva",
+    "capacidad": "8",
+    "descripcion": "Tour por el Parque Nacional Morrocoy desde Tucacas.",
+    "incluye": [
+      {
+        "texto": "Toldo de lona",
+        "corto": "Toldo",
+        "icono": "sol"
+      },
+      {
+        "texto": "Techo",
+        "corto": "Techo",
+        "icono": "casa"
+      },
+      {
+        "texto": "Salvavidas",
+        "corto": "Salvavidas",
+        "icono": "salvavidas"
+      },
+      {
+        "texto": "Capitán",
+        "corto": "Capitán",
+        "icono": "timon"
+      }
+    ],
+    "horario": "9:00 a. m. a 5:00 p. m.",
+    "salida": "Tucacas",
+    "zona": "cayos de Morrocoy",
+    "mensaje": "Hola Cotomaya, quiero información de la lancha deportiva beige para un tour por Morrocoy",
+    "fotos": [
+      {
+        "archivo": "lancha-deportiva-beige/01.webp",
+        "alt": "Lancha blanca con toldo beige junto al muelle"
+      },
+      {
+        "archivo": "lancha-deportiva-beige/02.webp",
+        "alt": "Lancha con toldo beige vista de frente"
+      },
+      {
+        "archivo": "lancha-deportiva-beige/03.webp",
+        "alt": "Asientos de la proa"
+      },
+      {
+        "archivo": "lancha-deportiva-beige/04.webp",
+        "alt": "Interior con asientos y timón"
+      },
+      {
+        "archivo": "lancha-deportiva-beige/05.webp",
+        "alt": "Popa de la lancha junto al muelle"
+      }
+    ],
+    "videos": [],
+    "recorrido": "Cayo Sombrero, Pescadores, Bajo Tucupido, Bajo Caimán y la tarde en Los Juanes.",
+    "opcional": "Wifi, parrillera, alimentos y bebidas, y pastel de cumpleaños. Se coordina aparte."
+  },
+  {
+    "id": "lancha-chichiriviche",
+    "nombre": "Lancha deportiva en Chichiriviche",
+    "tipo": "lancha deportiva",
+    "capacidad": "8",
+    "descripcion": "Tour por el Parque Nacional Morrocoy con salida desde Chichiriviche.",
+    "incluye": [
+      {
+        "texto": "Toldo de lona",
+        "corto": "Toldo",
+        "icono": "sol"
+      },
+      {
+        "texto": "Techo",
+        "corto": "Techo",
+        "icono": "casa"
+      },
+      {
+        "texto": "Salvavidas",
+        "corto": "Salvavidas",
+        "icono": "salvavidas"
+      },
+      {
+        "texto": "Capitán",
+        "corto": "Capitán",
+        "icono": "timon"
+      }
+    ],
+    "horario": "9:00 a. m. a 5:00 p. m.",
+    "salida": "Chichiriviche",
+    "zona": "cayos de Morrocoy",
+    "mensaje": "Hola Cotomaya, quiero información de la lancha deportiva con salida desde Chichiriviche",
+    "fotos": [
+      {
+        "archivo": "lancha-chichiriviche/01.webp",
+        "alt": "Lancha en un banco de arena con agua transparente"
+      },
+      {
+        "archivo": "lancha-chichiriviche/02.webp",
+        "alt": "Asientos de la proa y timón"
+      },
+      {
+        "archivo": "lancha-chichiriviche/03.webp",
+        "alt": "Asientos de popa bajo el techo plegable"
+      },
+      {
+        "archivo": "lancha-chichiriviche/04.webp",
+        "alt": "Puesto del capitán"
+      },
+      {
+        "archivo": "lancha-chichiriviche/05.webp",
+        "alt": "Popa con motor y escalera para bajar al agua"
+      }
+    ],
+    "videos": [],
+    "recorrido": "Cayo Sombrero, Pescadores, Bajo Tucupido, Bajo Caimán y la tarde en Los Juanes.",
+    "opcional": "Wifi, parrillera, alimentos y bebidas, y pastel de cumpleaños. Se coordina aparte."
+  },
+  {
+    "id": "lancha-aquanauti-21",
+    "nombre": "Lancha Aquanauti 21",
+    "tipo": "lancha deportiva",
+    "capacidad": "9",
+    "descripcion": "Tour por el Parque Nacional Morrocoy desde Tucacas.",
+    "incluye": [
+      {
+        "texto": "Toldo de lona",
+        "corto": "Toldo",
+        "icono": "sol"
+      },
+      {
+        "texto": "Techo",
+        "corto": "Techo",
+        "icono": "casa"
+      },
+      {
+        "texto": "Salvavidas",
+        "corto": "Salvavidas",
+        "icono": "salvavidas"
+      },
+      {
+        "texto": "Capitán",
+        "corto": "Capitán",
+        "icono": "timon"
+      }
+    ],
+    "horario": "9:00 a. m. a 5:00 p. m.",
+    "salida": "Tucacas",
+    "zona": "cayos de Morrocoy",
+    "mensaje": "Hola Cotomaya, quiero información de la lancha Aquanauti 21 para un tour por Morrocoy",
+    "fotos": [
+      {
+        "archivo": "lancha-aquanauti-21/01.webp",
+        "alt": "Lancha azul marino con techo rígido en agua turquesa"
+      },
+      {
+        "archivo": "lancha-aquanauti-21/02.webp",
+        "alt": "Lancha de lado en un bajo de agua clara"
+      },
+      {
+        "archivo": "lancha-aquanauti-21/03.webp",
+        "alt": "Proa acolchada con baranda frente a los cayos"
+      },
+      {
+        "archivo": "lancha-aquanauti-21/04.webp",
+        "alt": "Asientos de popa con la lancha navegando"
+      },
+      {
+        "archivo": "lancha-aquanauti-21/05.webp",
+        "alt": "Techo y asientos de la lancha en la marina"
+      }
+    ],
+    "videos": [],
+    "recorrido": "Cayo Sombrero, Pescadores, Bajo Tucupido, Bajo Caimán y la tarde en Los Juanes.",
+    "opcional": "Wifi, parrillera, alimentos y bebidas, y pastel de cumpleaños. Se coordina aparte."
   }
 ]

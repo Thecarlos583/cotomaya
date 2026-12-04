@@ -1724,5 +1724,318 @@
       "stay": ""
     },
     "ubicacion_maps": ""
+  },
+  {
+    "id": "villa-sg33",
+    "nombre": "Villa SG33 | Tu paraíso para 33 huéspedes en Morrocoy",
+    "codigo": "SG33",
+    "linea": "Tu paraíso para 33 huéspedes en Morrocoy",
+    "tipo": "villa",
+    "categoria": "",
+    "ambito": "nacional",
+    "destino": "venezuela",
+    "destacada": false,
+    "activa": true,
+    "zona": "sanare",
+    "capacidad": 33,
+    "habitaciones": 0,
+    "banos": 0,
+    "resumen": "Villa privada con seis cabañas, piscina, cuatro parrilleras y planta eléctrica.",
+    "descripcion": "Villa privada en Morrocoy, Falcón, para 33 huéspedes, repartidos en seis cabañas con toallas y lencería.\nCabaña 1: habitación con cama matrimonial, sala con 2 camas individuales y 1 baño. 4 personas.\nCabaña 2: cama matrimonial, mezzanina con 2 camas individuales, 1 baño y cocina privada. 6 personas.\nCabaña 3: habitación con cama matrimonial, mezzanina con 2 camas individuales, sala con 2 camas para niños, 1 baño y cocina privada. 6 personas.\nCabaña 4: habitación con cama matrimonial, sala con 2 camas individuales, 1 baño y cocina privada. 4 personas.\nCabaña 5: 2 camas matrimoniales, habitación con litera individual, sala con 2 colchones, mezzanina con cama individual, 2 baños y cocina privada. 8 personas.\nCabaña 6: habitación matrimonial con baño, sala con 2 camas individuales y sofá cama individual, 2 baños. 6 personas.",
+    "incluye": [
+      "Piscina con área de descanso y vistas al mar",
+      "Cuatro parrilleras profesionales y un mesón grande",
+      "Área de cocina o restaurante central, ideal para catering o cocineros",
+      "Planta eléctrica total",
+      "Wifi",
+      "Estacionamiento privado",
+      "Áreas verdes y caminerías",
+      "Toallas y lencería en las cabañas"
+    ],
+    "nota": "",
+    "fotos": [
+      {
+        "archivo": "villa-sg33/01.webp",
+        "alt": "Piscina con tumbonas y la villa detrás"
+      },
+      {
+        "archivo": "villa-sg33/02.webp",
+        "alt": "Piscina curva con sombrilla entre árboles"
+      },
+      {
+        "archivo": "villa-sg33/03.webp",
+        "alt": "Piscina frente a la villa"
+      },
+      {
+        "archivo": "villa-sg33/04.webp",
+        "alt": "La villa reflejada en la piscina"
+      },
+      {
+        "archivo": "villa-sg33/05.webp",
+        "alt": "Piscina y jardín con árboles grandes"
+      },
+      {
+        "archivo": "villa-sg33/06.webp",
+        "alt": "Piscina iluminada de noche"
+      },
+      {
+        "archivo": "villa-sg33/07.webp",
+        "alt": "Comedor grande con mesa servida"
+      },
+      {
+        "archivo": "villa-sg33/08.webp",
+        "alt": "Salón comedor"
+      },
+      {
+        "archivo": "villa-sg33/09.webp",
+        "alt": "Comedor con pared de piedra y lámpara de vitral"
+      },
+      {
+        "archivo": "villa-sg33/10.webp",
+        "alt": "Entrada con jardín"
+      }
+    ],
+    "videos": [],
+    "enlaces": {
+      "airbnb": "",
+      "stay": ""
+    },
+    "ubicacion_maps": ""
+  },
+  {
+    "id": "villa-gl22",
+    "nombre": "Villa GL22 | Vive la mejor experiencia en villa privada en Morrocoy",
+    "codigo": "GL22",
+    "linea": "Vive la mejor experiencia en villa privada en Morrocoy",
+    "tipo": "villa",
+    "categoria": "",
+    "ambito": "nacional",
+    "destino": "venezuela",
+    "destacada": false,
+    "activa": true,
+    "zona": "sanare",
+    "capacidad": 22,
+    "habitaciones": 7,
+    "banos": 4,
+    "resumen": "Villa privada en Sanare con piscina, a 5 minutos del Parque Nacional Morrocoy.",
+    "descripcion": "Espacio amplio, tranquilo y familiar en Sanare, a 5 minutos del Parque Nacional Morrocoy.\nSon dos cabañas, una para 4 y otra para 6 personas, y una villa para 12 a 15 personas, con 7 habitaciones en total.",
+    "incluye": [
+      "Piscina",
+      "Cocina",
+      "Comedor al aire libre",
+      "Parrillera",
+      "Aire acondicionado",
+      "Wifi",
+      "TV",
+      "Estacionamiento gratuito"
+    ],
+    "nota": "",
+    "fotos": [
+      {
+        "archivo": "villa-gl22/01.webp",
+        "alt": "Piscina y la villa con palmeras"
+      },
+      {
+        "archivo": "villa-gl22/02.webp",
+        "alt": "Piscina con tumbonas en el jardín"
+      },
+      {
+        "archivo": "villa-gl22/03.webp",
+        "alt": "Sala con chinchorro"
+      },
+      {
+        "archivo": "villa-gl22/04.webp",
+        "alt": "Cocina abierta hacia la sala"
+      },
+      {
+        "archivo": "villa-gl22/05.webp",
+        "alt": "Sala con salida al jardín"
+      },
+      {
+        "archivo": "villa-gl22/06.webp",
+        "alt": "Habitación con cama matrimonial y cama individual"
+      },
+      {
+        "archivo": "villa-gl22/07.webp",
+        "alt": "Habitación con tres camas"
+      },
+      {
+        "archivo": "villa-gl22/08.webp",
+        "alt": "Habitación matrimonial"
+      },
+      {
+        "archivo": "villa-gl22/09.webp",
+        "alt": "Baño"
+      },
+      {
+        "archivo": "villa-gl22/10.webp",
+        "alt": "Patio iluminado de noche"
+      }
+    ],
+    "videos": [],
+    "enlaces": {
+      "airbnb": "https://www.airbnb.com/rooms/1070970861799333144",
+      "stay": ""
+    },
+    "ubicacion_maps": ""
+  },
+  {
+    "id": "casa-c10",
+    "nombre": "Casa C10 | Descansa en medio de la naturaleza de Sanare",
+    "codigo": "C10",
+    "linea": "Descansa en medio de la naturaleza de Sanare",
+    "tipo": "casa",
+    "categoria": "",
+    "ambito": "nacional",
+    "destino": "venezuela",
+    "destacada": false,
+    "activa": true,
+    "zona": "sanare",
+    "capacidad": 12,
+    "habitaciones": 4,
+    "banos": 3,
+    "resumen": "Casa privada para 12 personas, con piscina, parrillera y planta eléctrica total.",
+    "descripcion": "Casa privada para grupos de hasta 12 personas, en un entorno tranquilo de Sanare.\nHabitación 1: cama king con baño privado. Habitación 2: cama matrimonial y una individual. Habitación 3: cama queen con baño privado. Habitación 4: litera. Hay además un baño en el pasillo y otro en el área de la piscina.\nCon una tarifa adicional se coordinan paseos a las islas en lancha deportiva o yate.",
+    "incluye": [
+      "Piscina privada",
+      "Baño en el área de la piscina",
+      "Área de parrillera",
+      "Cocina equipada",
+      "Planta eléctrica total",
+      "Wifi",
+      "Sala con TV",
+      "Toallas y lencería",
+      "Estacionamiento privado",
+      "Vigilancia"
+    ],
+    "nota": "",
+    "fotos": [
+      {
+        "archivo": "casa-c10/01.webp",
+        "alt": "Piscina con tumbonas y la parrillera"
+      },
+      {
+        "archivo": "casa-c10/02.webp",
+        "alt": "La casa y su jardín"
+      },
+      {
+        "archivo": "casa-c10/03.webp",
+        "alt": "Corredor con columnas de piedra"
+      },
+      {
+        "archivo": "casa-c10/04.webp",
+        "alt": "Terraza con mecedoras"
+      },
+      {
+        "archivo": "casa-c10/05.webp",
+        "alt": "Sala"
+      },
+      {
+        "archivo": "casa-c10/06.webp",
+        "alt": "Comedor y sala"
+      },
+      {
+        "archivo": "casa-c10/07.webp",
+        "alt": "Habitación con cama grande"
+      },
+      {
+        "archivo": "casa-c10/08.webp",
+        "alt": "Habitación con dos camas"
+      },
+      {
+        "archivo": "casa-c10/09.webp",
+        "alt": "Habitación con baño privado"
+      },
+      {
+        "archivo": "casa-c10/10.webp",
+        "alt": "Baño"
+      }
+    ],
+    "videos": [],
+    "enlaces": {
+      "airbnb": "https://www.airbnb.com/rooms/1369127547899230420",
+      "stay": ""
+    },
+    "ubicacion_maps": "",
+    "horario": "Entrada de 3:00 a 9:00 p. m. · Salida 11:00 a. m."
+  },
+  {
+    "id": "casa-m15",
+    "nombre": "Casa M15 | Escápate frente al mar, con piscina y planta eléctrica total",
+    "codigo": "M15",
+    "linea": "Escápate frente al mar, con piscina y planta eléctrica total",
+    "tipo": "casa",
+    "categoria": "",
+    "ambito": "nacional",
+    "destino": "venezuela",
+    "destacada": false,
+    "activa": true,
+    "zona": "chichiriviche",
+    "capacidad": 13,
+    "habitaciones": 4,
+    "banos": 0,
+    "resumen": "Casa de playa para 13 personas en Chichiriviche, frente al mar y con vista a Cayo Sal.",
+    "descripcion": "Casa de playa en Chichiriviche para grupos de hasta 13 personas, totalmente equipada y con vista a Cayo Sal.\nCuatro habitaciones con baño privado y aire acondicionado.\nTambién coordinamos paseos en lancha y catamarán.",
+    "incluye": [
+      "Frente al mar y con acceso a la playa",
+      "Piscina",
+      "Planta eléctrica total",
+      "Jacuzzi de agua salobre",
+      "4 habitaciones con baño privado y aire acondicionado",
+      "Cocina equipada",
+      "Wifi de alta velocidad",
+      "TV",
+      "Servicio de limpieza",
+      "Estacionamiento gratuito"
+    ],
+    "nota": "",
+    "fotos": [
+      {
+        "archivo": "casa-m15/01.webp",
+        "alt": "Terraza frente al mar al atardecer"
+      },
+      {
+        "archivo": "casa-m15/02.webp",
+        "alt": "Mesa con sombrilla y vista al mar"
+      },
+      {
+        "archivo": "casa-m15/03.webp",
+        "alt": "Playa y mar"
+      },
+      {
+        "archivo": "casa-m15/04.webp",
+        "alt": "Terraza techada de palma"
+      },
+      {
+        "archivo": "casa-m15/05.webp",
+        "alt": "La playa desde la sombra"
+      },
+      {
+        "archivo": "casa-m15/06.webp",
+        "alt": "Palmeras y área exterior"
+      },
+      {
+        "archivo": "casa-m15/07.webp",
+        "alt": "Atardecer sobre el mar"
+      },
+      {
+        "archivo": "casa-m15/08.webp",
+        "alt": "Cayos con lanchas en agua turquesa"
+      },
+      {
+        "archivo": "casa-m15/09.webp",
+        "alt": "Playa de los cayos"
+      },
+      {
+        "archivo": "casa-m15/10.webp",
+        "alt": "Flores del jardín"
+      }
+    ],
+    "videos": [],
+    "enlaces": {
+      "airbnb": "https://www.airbnb.com/rooms/1517371833531043829",
+      "stay": ""
+    },
+    "ubicacion_maps": ""
   }
 ]
