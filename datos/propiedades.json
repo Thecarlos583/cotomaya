@@ -2119,5 +2119,81 @@
     },
     "ubicacion_maps": "",
     "horario": "Entrada 3:00 p. m. · Salida 11:00 a. m."
+  },
+  {
+    "id": "apartamento-tp10",
+    "nombre": "Apartamento en Gran Marina | Planta eléctrica total y muelle privado",
+    "codigo": "TP10",
+    "linea": "Planta eléctrica total y muelle privado",
+    "tipo": "apartamento",
+    "categoria": "",
+    "ambito": "nacional",
+    "destino": "venezuela",
+    "zona": "",
+    "destacada": false,
+    "activa": true,
+    "capacidad": 10,
+    "habitaciones": 3,
+    "banos": 2,
+    "resumen": "Apartamento para 10 personas con vista al mar, planta eléctrica total y muelle privado.",
+    "descripcion": "Ideal para familias o grupos que buscan descanso, vista al mar y buenas áreas comunes.\nTres habitaciones: la primera con cama Queen, la segunda con cama matrimonial y la tercera con 2 literas individuales. Dos baños y sala espaciosa.",
+    "incluye": [
+      "Planta eléctrica total",
+      "Muelle privado",
+      "Vista al mar",
+      "Aire acondicionado",
+      "Wifi",
+      "BBQ",
+      "Lencería incluida",
+      "Cocina interior equipada",
+      "Áreas sociales y piscina",
+      "2 puestos de estacionamiento"
+    ],
+    "nota": "No es Pet Friendly. Vehículo adicional: $10.",
+    "fotos": [
+      {
+        "archivo": "apartamento-tp10/01.webp",
+        "alt": "Piscina del complejo con arco rojo y el edificio al fondo"
+      },
+      {
+        "archivo": "apartamento-tp10/02.webp",
+        "alt": "Vista aérea del complejo, la piscina y los muelles"
+      },
+      {
+        "archivo": "apartamento-tp10/03.webp",
+        "alt": "Rincón de la sala con mesa, dos sillas amarillas y sofá"
+      },
+      {
+        "archivo": "apartamento-tp10/04.webp",
+        "alt": "Sala larga con repisas de madera y sofá"
+      },
+      {
+        "archivo": "apartamento-tp10/05.webp",
+        "alt": "Sala con televisor, sofás y ventana"
+      },
+      {
+        "archivo": "apartamento-tp10/06.webp",
+        "alt": "Comedor con mesa de madera y cuadros"
+      },
+      {
+        "archivo": "apartamento-tp10/07.webp",
+        "alt": "Cocina con barra, horno y nevera"
+      },
+      {
+        "archivo": "apartamento-tp10/08.webp",
+        "alt": "Terraza con toldo, tumbonas y vista a los yates y el mar"
+      },
+      {
+        "archivo": "apartamento-tp10/09.webp",
+        "alt": "Parque infantil junto a la piscina"
+      }
+    ],
+    "videos": [],
+    "enlaces": {
+      "airbnb": "",
+      "stay": ""
+    },
+    "ubicacion_maps": "",
+    "titulo": "Apartamento en Gran Marina"
   }
 ]

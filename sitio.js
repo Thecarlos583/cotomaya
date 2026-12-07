@@ -262,7 +262,7 @@
       '<div class="tarjeta-foto"><a class="t-enlace" href="' + url + '" tabindex="-1" aria-hidden="true">' + pista + "</a>" + puntos +
       etiquetaEjemplo(p) + (cat.nombre ? '<span class="tarjeta-cat">' + esc(cat.nombre) + "</span>" : "") + "</div>" +
       '<div class="tarjeta-texto">' +
-      '<p class="tarjeta-tipo">' + esc(nombreTipo(p.tipo)) + " · " + esc(nombreZona(d, p.zona)) + "</p>" +
+      '<p class="tarjeta-tipo">' + esc(nombreTipo(p.tipo)) + (p.zona ? " · " + esc(nombreZona(d, p.zona)) : "") + "</p>" +
       '<h3><a href="' + url + '">' + esc(t[0]) + "</a></h3>" + (t[1] ? '<p class="tarjeta-sub">' + esc(t[1]) + "</p>" : "") +
       (p.resumen ? '<p class="tarjeta-resumen">' + esc(p.resumen) + "</p>" : "") +
       '<p class="tarjeta-datos">' + datos.join("") + "</p>" +
@@ -681,7 +681,7 @@
   }
   function altFoto(p, k) {
     var a = p.alts[k] && p.alts[k] !== "Foto de la propiedad" ? p.alts[k] : nombreTipo(p.tipo);
-    return a + " en " + nombreZona(D_ACTUAL, p.zona) + ", foto " + (k + 1) + " de " + p.fotos.length;
+    return a + (p.zona ? " en " + nombreZona(D_ACTUAL, p.zona) : "") + ", foto " + (k + 1) + " de " + p.fotos.length;
   }
   var D_ACTUAL = null;
   function noDisponible(caja, titulo, texto) {
@@ -718,7 +718,8 @@
     document.title = tp[0] + " · " + (CFG.marca || "Cotomaya Venezuela");
     var md = $('meta[name="description"]'); if (md && p.resumen) md.setAttribute("content", p.resumen);
     var cat = categoria(p.categoria), dest = d.porDestino[p.destino], zona = nombreZona(d, p.zona), amb = d.porAmbito[p.ambito];
-    var mensaje = msg("propiedad", { propiedad: tp[0], zona: zona });
+    var mensaje = msg("propiedad", { propiedad: tp[0], zona: zona || "{zona}" });
+    if (!zona) mensaje = mensaje.replace(" en {zona}", "");  /* zona por confirmar */
 
     /* Galería: en el teléfono se desliza con el dedo; en la computadora, mosaico de 5 y visor con todas */
     var n = p.fotos.length, gal = "";
@@ -740,7 +741,7 @@
       (p.capacidad ? "<div><dt>" + icono("personas") + "Capacidad</dt><dd>" + plural(p.capacidad, "persona", "personas") + "</dd></div>" : "") +
       (p.habitaciones ? "<div><dt>" + icono("cama") + "Habitaciones</dt><dd>" + p.habitaciones + (p.habitaciones_extra ? " + " + esc(p.habitaciones_extra) : "") + "</dd></div>" : "") +
       (p.banos ? "<div><dt>" + icono("bano") + "Baños</dt><dd>" + String(p.banos).replace(".", ",") + "</dd></div>" : "") +
-      '<div class="ancho"><dt>' + icono("mapa") + "Zona</dt><dd>" + esc(zona) + (dest ? ", " + esc(dest.nombre) : "") + "</dd></div>" +
+      (zona ? '<div class="ancho"><dt>' + icono("mapa") + "Zona</dt><dd>" + esc(zona) + (dest ? ", " + esc(dest.nombre) : "") + "</dd></div>" : "") +
       (p.horario ? '<div class="ancho"><dt>' + icono("reloj") + "Horario</dt><dd>" + esc(p.horario) + "</dd></div>" : "") +
       (p.estadia_minima ? '<div class="ancho"><dt>' + icono("calendario") + "Estadía mínima</dt><dd>" + esc(p.estadia_minima) + "</dd></div>" : "") +
       (cat.nombre ? '<div class="ancho dato-cat"><dt>Categoría</dt><dd><span class="sello-cat">' + esc(cat.nombre) + "</span></dd>" + (cat.descripcion ? "<p>" + esc(cat.descripcion) + "</p>" : "") + "</div>" : "") +
@@ -772,18 +773,18 @@
     var texto = desc ? '<section class="ficha-bloque ficha-texto"><h2>La propiedad</h2>' + String(desc).split(/\n+/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</section>" : "";
 
     /* Otras en la misma zona (o en el mismo país) */
-    var otras = d.propiedades.filter(function (x) { return x.id !== p.id && x.zona === p.zona; }).sort(destacadasPrimero), tituloOtras = "Otras propiedades en " + zona, filtro = "zona=" + encodeURIComponent(p.zona);
+    var otras = d.propiedades.filter(function (x) { return p.zona && x.id !== p.id && x.zona === p.zona; }).sort(destacadasPrimero), tituloOtras = "Otras propiedades en " + zona, filtro = "zona=" + encodeURIComponent(p.zona);
     if (!otras.length) { otras = d.propiedades.filter(function (x) { return x.id !== p.id && x.destino === p.destino; }).sort(destacadasPrimero); tituloOtras = "Otras propiedades en " + (dest ? dest.nombre : "este destino"); filtro = "ambito=" + encodeURIComponent(p.ambito); }
     var bloqueOtras = otras.length ? '<section class="seccion oscuro"><div class="contenedor"><div class="titulo-fila"><h2>' + esc(tituloOtras) + '</h2><a class="enlace" href="hospedajes.html?' + filtro + '">Ver todas' + icono("flecha") + "</a></div>" +
       '<div class="rejilla-tarjetas deslizable">' + otras.slice(0, 3).map(function (x) { return tarjeta(d, x); }).join("") + "</div></div></section>" : "";
 
     caja.innerHTML = '<div class="contenedor ficha-cabeza"><nav class="migas" aria-label="Ruta"><a href="hospedajes.html">Hospedajes</a><span aria-hidden="true">/</span>' +
       (amb ? '<a href="hospedajes.html?ambito=' + encodeURIComponent(p.ambito) + '">' + esc(amb.nombre) + '</a><span aria-hidden="true">/</span>' : "") +
-      '<a href="destino.html?z=' + encodeURIComponent(p.zona) + '">' + esc(zona) + "</a></nav>" +
+      (zona ? '<a href="destino.html?z=' + encodeURIComponent(p.zona) + '">' + esc(zona) + "</a>" : "<span>" + esc(tp[0]) + "</span>") + "</nav>" +
       '<div class="ficha-titulo"><h1>' + esc(tp[0]) + (p.ejemplo === true ? ' <span class="ejemplo ejemplo-ficha">Ejemplo</span>' : "") + "</h1>" +
       '<button type="button" class="compartir" data-compartir>' + icono("compartir") + "<span>Compartir</span></button></div>" +
       (tp[1] ? '<p class="ficha-linea">' + esc(tp[1]) + "</p>" : "") +
-      '<p class="ficha-sub">' + esc(nombreTipo(p.tipo)) + " · " + esc(zona) + (cat.nombre ? ' · <span class="sello-cat">' + esc(cat.nombre) + "</span>" : "") + "</p>" +
+      '<p class="ficha-sub">' + esc(nombreTipo(p.tipo)) + (zona ? " · " + esc(zona) : "") + (cat.nombre ? ' · <span class="sello-cat">' + esc(cat.nombre) + "</span>" : "") + "</p>" +
       '<div class="ver-dispo" data-ver-dispo><a class="boton" href="#donde-reservar">' + icono("calendario") + "<span>Ver disponibilidad</span></a></div></div>" +
       gal + '<div class="contenedor ficha-cuerpo"><div class="ficha-izq">' + datos + nota + texto + incluye + videos + "</div>" + reserva + "</div>" + bloqueOtras;
 
