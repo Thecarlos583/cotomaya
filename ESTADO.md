@@ -22,7 +22,10 @@
 
 - 04-12: Casa M8 (Santa Marta) pasa de VIP a Standard: María dice que no es VIP porque no tiene piscina.
 
+- 07-12 (34k, publicado): 2 hospedajes (28 en total): Town House en Ciudad Flamingo (/townhouse-ciudad-flamingo, sin código, 8 fotos y 2 videos recortados sin texto, marca de agua ni personas) y Apartamento en Gran Marina (/apartamento-tp10, código TP10, 9 fotos, sin zona). Una propiedad sin zona ya no deja huecos. Nosotros: ficha de María Benavides, Asesor de Viajes, con foto redonda. Portada: el comercial de los cayos (el mismo de Tours) va dentro del círculo (`config.video_circulo`); con movimiento reducido o ahorro de datos solo se ve la foto. VERSION 20261207a. Regreso: etiqueta `antes-34k`.
+
 ## Pendiente
+- 07-12, preguntar a María: 1) la frase cortada "Niños mayores de 3 años cuentan..." (no se publicó); 2) zona del apartamento TP10; 3) si "Gran Marina" puede salir en el título o prefiere "Apartamento TP10"; 4) camas del TP10: Queen, matrimonial y 2 literas individuales no suman 10 claramente; 5) código y número de baños del town house; 6) foto original de María Benavides (hoy es recorte de una captura, 378 px); 7) si María Benavides y la "María Eugenia" de Quiénes somos son la misma persona (hoy salen como dos fichas).
 - 04-12, preguntar a María: SG33 zona exacta (se puso Sanare), enlace de Airbnb si tiene y fotos de las habitaciones; GL22 capacidad (se puso 22; Airbnb dice 16+ y su texto hasta 27); M15 fotos de habitaciones, baños y piscina, y número de baños (no se muestra); C10 su Airbnb dice 1 habitación y 1 baño y el texto 4 habitaciones (corregirlo allá); lancha de Chichiriviche: su texto decía "desde Tucacas", se puso Chichiriviche; confirmar nombres de las lanchas; video de la Aquanauti no se subió (sale con pasajeros).
 - Quiénes somos: que María revise el texto (hoy dice "María Eugenia, al frente de Cotomaya Venezuela" y usa los textos de Nosotros que ya estaban); si quiere su historia propia, se cambia en `datos/textos.json` (claves `qs_*`).
 - Suites Confort & Desayuno (posada-suites-tucacas): falta código y categoría.
