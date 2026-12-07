@@ -2037,5 +2037,87 @@
       "stay": ""
     },
     "ubicacion_maps": ""
+  },
+  {
+    "id": "townhouse-ciudad-flamingo",
+    "nombre": "Town House en Ciudad Flamingo | Piscina grande y parrilleras para familias y grupos",
+    "codigo": "",
+    "linea": "",
+    "tipo": "townhouse",
+    "categoria": "",
+    "ambito": "nacional",
+    "destino": "venezuela",
+    "zona": "ciudad-flamingo",
+    "destacada": false,
+    "activa": true,
+    "capacidad": 8,
+    "habitaciones": 2,
+    "banos": 0,
+    "resumen": "Town house para familias y grupos de hasta 8 personas, con piscina gigante y parrilleras.",
+    "descripcion": "Town house en Ciudad Flamingo, Morrocoy, Falcón, ideal para familias y grupos de hasta 8 personas, en un ambiente cómodo y seguro.\nHabitación 1: 1 cama matrimonial. Habitación 2: 1 cama matrimonial y 2 literas (4 camas individuales). En total, 2 camas matrimoniales y 4 individuales.",
+    "incluye": [
+      "Piscina gigante",
+      "Amplias áreas sociales",
+      "Parrilleras",
+      "Internet y TV Box",
+      "Aires acondicionados",
+      "Cocina a gas con horno",
+      "Cafetera, microondas y licuadora",
+      "Nevera",
+      "Enfriador de botellón de agua",
+      "Utensilios básicos de cocina para 8 personas",
+      "Lencería para 8 personas: sábanas, fundas, cobijas y almohadas"
+    ],
+    "nota": "No incluye toallas. Se puede aceptar hasta 10 personas, con un costo adicional de $10 por persona extra; los huéspedes adicionales llevan sus propias colchonetas o colchones inflables. Pago único obligatorio al condominio de $5 por persona, por los brazaletes de acceso.",
+    "fotos": [
+      {
+        "archivo": "townhouse-ciudad-flamingo/01.webp",
+        "alt": "Piscina con las casas al fondo"
+      },
+      {
+        "archivo": "townhouse-ciudad-flamingo/02.webp",
+        "alt": "Fachada de las casas con palmeras y flores"
+      },
+      {
+        "archivo": "townhouse-ciudad-flamingo/03.webp",
+        "alt": "Área techada con varias parrilleras"
+      },
+      {
+        "archivo": "townhouse-ciudad-flamingo/04.webp",
+        "alt": "Sala con sofá y cuadro en la pared"
+      },
+      {
+        "archivo": "townhouse-ciudad-flamingo/05.webp",
+        "alt": "Cocina con horno y la sala al fondo"
+      },
+      {
+        "archivo": "townhouse-ciudad-flamingo/06.webp",
+        "alt": "Comedor con mesa, televisor y ventana"
+      },
+      {
+        "archivo": "townhouse-ciudad-flamingo/07.webp",
+        "alt": "Habitación con cama matrimonial y pared naranja"
+      },
+      {
+        "archivo": "townhouse-ciudad-flamingo/08.webp",
+        "alt": "Área social techada junto a las casas"
+      }
+    ],
+    "videos": [
+      {
+        "archivo": "townhouse-ciudad-flamingo/video-1.mp4",
+        "portada": "townhouse-ciudad-flamingo/video-1.webp"
+      },
+      {
+        "archivo": "townhouse-ciudad-flamingo/video-2.mp4",
+        "portada": "townhouse-ciudad-flamingo/video-2.webp"
+      }
+    ],
+    "enlaces": {
+      "airbnb": "",
+      "stay": ""
+    },
+    "ubicacion_maps": "",
+    "horario": "Entrada 3:00 p. m. · Salida 11:00 a. m."
   }
 ]
