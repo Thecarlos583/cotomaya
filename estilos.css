@@ -1022,6 +1022,8 @@ h3 { font-size: 1.65rem; }
 .sol { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 40%, #F7DB98, var(--dorado)); box-shadow: 0 0 0 1px rgba(230,196,127,.9), 0 0 0 8px rgba(212,168,81,.14); }
 .sol img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
 .sol img.activa, html:not(.js) .sol img:first-child { opacity: 1; }
+.sol video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
+.sol video.activa { opacity: 1; }
 .sol::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(247,190,120,.1), rgba(239,125,96,.26)); }
 .ola-capa { position: absolute; left: 0; bottom: 0; width: 100%; height: 36%; overflow: visible; will-change: transform; }
 .ola-mov { animation: ola-va 30s linear infinite; }

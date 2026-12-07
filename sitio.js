@@ -375,12 +375,29 @@
   safe(function () {
     var caja = $("[data-relevo]"); if (!caja) return;
     var capas = $$("[data-capa]", caja), i = 0;
-    if (capas.length > 1 && !quieto) {
+    var ruta = caja.getAttribute("data-sol-video"), red = navigator.connection, ahorro = !!(red && red.saveData);
+    /* Video dentro del círculo: se baja y arranca solo cuando el círculo está en pantalla; la foto queda de portada.
+       Con movimiento reducido o ahorro de datos, solo se ve la imagen */
+    if (ruta && !quieto && !ahorro && "IntersectionObserver" in window) {
+      var video = null;
+      new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) { if (video) video.pause(); return; }
+        if (!video) {
+          video = document.createElement("video");
+          video.muted = true; video.loop = true; video.playsInline = true; video.preload = "none";
+          video.setAttribute("muted", ""); video.setAttribute("playsinline", ""); video.setAttribute("aria-hidden", "true"); video.tabIndex = -1;
+          video.addEventListener("playing", function () { video.classList.add("activa"); caja.classList.add("sol-vivo"); });
+          video.src = ruta; caja.appendChild(video);
+        }
+        var pv = video.play(); if (pv && pv.catch) pv.catch(function () {});  /* si el teléfono no deja, siguen las fotos */
+      }, { threshold: .35 }).observe(caja);
+    }
+    if (capas.length > 1 && !quieto && !ahorro) {
       capas.forEach(function (c) { c.loading = "eager"; });
       setInterval(function () {
         var sig = (i + 1) % capas.length;
         /* Con internet lento, espera a que la siguiente foto termine de bajar: nunca deja la portada a oscuras */
-        if (document.hidden || !capas[sig].complete || !capas[sig].naturalWidth) return;
+        if (document.hidden || caja.classList.contains("sol-vivo") || !capas[sig].complete || !capas[sig].naturalWidth) return;
         capas[i].classList.remove("activa");
         capas[sig].classList.add("activa");
         i = sig;
