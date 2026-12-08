@@ -1024,6 +1024,10 @@ h3 { font-size: 1.65rem; }
 .sol img.activa, html:not(.js) .sol img:first-child { opacity: 1; }
 .sol video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
 .sol video.activa { opacity: 1; }
+.sol-bocina { position: absolute; left: 0; top: 0; z-index: 6; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); background: rgba(9,56,66,.72); color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .2s ease, background .2s ease; }
+.sol-bocina:hover { background: rgba(9,56,66,.9); transform: scale(1.06); }
+.sol-bocina:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.sol-bocina[aria-pressed="true"] { background: var(--turquesa-claro); }
 .sol::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(247,190,120,.1), rgba(239,125,96,.26)); }
 .ola-capa { position: absolute; left: 0; bottom: 0; width: 100%; height: 36%; overflow: visible; will-change: transform; }
 .ola-mov { animation: ola-va 30s linear infinite; }

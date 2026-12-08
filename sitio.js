@@ -379,14 +379,41 @@
     /* Video dentro del círculo: se baja y arranca solo cuando el círculo está en pantalla; la foto queda de portada.
        Con movimiento reducido o ahorro de datos, solo se ve la imagen */
     if (ruta && !quieto && !ahorro && "IntersectionObserver" in window) {
-      var video = null;
+      var video = null, bocina = null;
+      /* Bocina: el video arranca mudo (el navegador no deja otra cosa) y al tocarla se le quita el mute */
+      var SVG_BOCINA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>';
+      function pintarBocina() {
+        if (!bocina || !video) return;
+        var suena = !video.muted;
+        bocina.setAttribute("aria-pressed", suena ? "true" : "false");
+        bocina.setAttribute("aria-label", suena ? "Quitar sonido" : "Activar sonido");
+        bocina.innerHTML = SVG_BOCINA + (suena ? '<path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.7 7.7 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>') + "</svg>";
+      }
+      function ponerBocina() {
+        if (bocina) return;
+        bocina = document.createElement("button");
+        bocina.type = "button"; bocina.className = "sol-bocina";
+        bocina.addEventListener("click", function () { video.muted = !video.muted; if (!video.muted) { var q = video.play(); if (q && q.catch) q.catch(function () {}); } pintarBocina(); });
+        /* Va en la portada (no dentro del atardecer, que queda detrás) y sigue al círculo mientras la página se mueve */
+        var port = caja.closest("[data-portada]") || caja.parentNode, pendiente = false;
+        port.appendChild(bocina); pintarBocina();
+        function seguir() {
+          pendiente = false;
+          var r = caja.getBoundingClientRect(), q = port.getBoundingClientRect(), m = r.width * 0.06;
+          bocina.style.left = Math.round(r.right - q.left - 44 - m) + "px";
+          bocina.style.top = Math.round(r.bottom - q.top - 44 - m) + "px";
+        }
+        function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(seguir); } }
+        window.addEventListener("scroll", pedir, { passive: true }); window.addEventListener("resize", pedir); seguir();
+        setInterval(function () { if (!document.hidden) seguir(); }, 700); /* por si el círculo termina de subir o cambia de sitio sin scroll */
+      }
       new IntersectionObserver(function (en) {
-        if (!en[0].isIntersecting) { if (video) video.pause(); return; }
+        if (!en[0].isIntersecting) { if (video) { video.pause(); video.muted = true; pintarBocina(); } return; }
         if (!video) {
           video = document.createElement("video");
           video.muted = true; video.loop = true; video.playsInline = true; video.preload = "none";
           video.setAttribute("muted", ""); video.setAttribute("playsinline", ""); video.setAttribute("aria-hidden", "true"); video.tabIndex = -1;
-          video.addEventListener("playing", function () { video.classList.add("activa"); caja.classList.add("sol-vivo"); });
+          video.addEventListener("playing", function () { video.classList.add("activa"); caja.classList.add("sol-vivo"); ponerBocina(); });
           video.src = ruta; caja.appendChild(video);
         }
         var pv = video.play(); if (pv && pv.catch) pv.catch(function () {});  /* si el teléfono no deja, siguen las fotos */

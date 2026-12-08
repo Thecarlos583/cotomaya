@@ -34,3 +34,6 @@
 - A12 (Villa): la casa se vendió; después del 28-12 la clienta dice si sigue o se saca (`"activa": false`).
 - Aviso en la consola que ya existía: Casa en Adícora, Hacienda en Yaracuy y Posada RB40 no tienen `categoria` en propiedades.json (falta que la clienta diga cuál).
 - Aviso legal y Términos de reserva siguen en borrador hasta que la clienta mande sus datos.
+
+- 08-12 (sonido del comercial, publicado): el comercial de los cayos (`fotos/tours/comercial-tv.mp4`) salía sin sonido porque al comprimir se le quitó el audio. Recodificado desde el original de WhatsApp (Descargas\cotomaya fotos nuevas, "2026-11-20 at 4.43.25 PM"), mismo recorte (848x350, 8,27 s), con audio AAC 96k (474 KB). En Tours ya suena al darle play (tiene controles). En la portada el video del círculo sigue arrancando solo y mudo, y ahora trae un botón de bocina (aria-label "Activar sonido" / "Quitar sonido") abajo a la derecha del círculo; al salir de pantalla se vuelve a mutear. Con movimiento reducido o ahorro de datos no cambia nada. Los demás videos (lanchas y casas, sin personas) siguen mudos. VERSION 20261208a. Regreso: etiqueta `antes-sonido`.
+- Pendiente: probar la bocina en un iPhone real.
