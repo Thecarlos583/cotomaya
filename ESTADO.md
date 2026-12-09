@@ -39,3 +39,6 @@
 - Pendiente: probar la bocina en un iPhone real.
 
 - 9-dic (seguridad 71): .gitignore ampliado. Informe: Paginas_webs/docs/seguridad.md.
+
+- 9-dic (pedido de María, publicado): el video de la portada, que estaba en un círculo, ahora va en un marco cuadrado (esquinas de 14 px) y se ve completo de principio a fin. Antes usaba el comercial recortado a 8,3 s (sin la pantalla final); ahora usa `fotos/tours/comercial-completo.mp4`, recodificado del original de WhatsApp (848x374, 11,5 s, con sonido), quitando solo la franja de la app arriba, y termina en la pantalla con COTOMAYA, redes y teléfonos. El video entra con `object-fit: contain` y las franjas de arriba y abajo quedan en turquesa profundo; sin la foto ni el tinte detrás. Teléfono (360/390) y computadora igual. El video de Tours (`comercial-tv.mp4`) no se tocó. VERSION 20261209a. Regreso: etiqueta `antes-cuadrado`.
+- Pendiente: decidir con María si las franjas turquesa arriba y abajo del video le gustan o prefiere un marco menos alto (4:3); si quiere el mismo video completo (con COTOMAYA al final) en Tours.
