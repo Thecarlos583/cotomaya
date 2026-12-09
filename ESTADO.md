@@ -37,3 +37,5 @@
 
 - 08-12 (sonido del comercial, publicado): el comercial de los cayos (`fotos/tours/comercial-tv.mp4`) salía sin sonido porque al comprimir se le quitó el audio. Recodificado desde el original de WhatsApp (Descargas\cotomaya fotos nuevas, "2026-11-20 at 4.43.25 PM"), mismo recorte (848x350, 8,27 s), con audio AAC 96k (474 KB). En Tours ya suena al darle play (tiene controles). En la portada el video del círculo sigue arrancando solo y mudo, y ahora trae un botón de bocina (aria-label "Activar sonido" / "Quitar sonido") abajo a la derecha del círculo; al salir de pantalla se vuelve a mutear. Con movimiento reducido o ahorro de datos no cambia nada. Los demás videos (lanchas y casas, sin personas) siguen mudos. VERSION 20261208a. Regreso: etiqueta `antes-sonido`.
 - Pendiente: probar la bocina en un iPhone real.
+
+- 9-dic (seguridad 71): .gitignore ampliado. Informe: Paginas_webs/docs/seguridad.md.
