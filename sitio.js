@@ -822,6 +822,9 @@
     var bloqueOtras = otras.length ? '<section class="seccion oscuro"><div class="contenedor"><div class="titulo-fila"><h2>' + esc(tituloOtras) + '</h2><a class="enlace" href="hospedajes.html?' + filtro + '">Ver todas' + icono("flecha") + "</a></div>" +
       '<div class="rejilla-tarjetas deslizable">' + otras.slice(0, 3).map(function (x) { return tarjeta(d, x); }).join("") + "</div></div></section>" : "";
 
+    /* Reseñas reales (datos/resenas.json): el generador las deja en una plantilla solo si la propiedad tiene */
+    var tplR = $("template[data-resenas]"), resenas = tplR ? tplR.innerHTML : "";
+
     caja.innerHTML = '<div class="contenedor ficha-cabeza"><nav class="migas" aria-label="Ruta"><a href="hospedajes.html">Hospedajes</a><span aria-hidden="true">/</span>' +
       (amb ? '<a href="hospedajes.html?ambito=' + encodeURIComponent(p.ambito) + '">' + esc(amb.nombre) + '</a><span aria-hidden="true">/</span>' : "") +
       (zona ? '<a href="destino.html?z=' + encodeURIComponent(p.zona) + '">' + esc(zona) + "</a>" : "<span>" + esc(tp[0]) + "</span>") + "</nav>" +
@@ -830,7 +833,7 @@
       (tp[1] ? '<p class="ficha-linea">' + esc(tp[1]) + "</p>" : "") +
       '<p class="ficha-sub">' + esc(nombreTipo(p.tipo)) + (zona ? " · " + esc(zona) : "") + (cat.nombre ? ' · <span class="sello-cat">' + esc(cat.nombre) + "</span>" : "") + "</p>" +
       '<div class="ver-dispo" data-ver-dispo><a class="boton" href="#donde-reservar">' + icono("calendario") + "<span>Ver disponibilidad</span></a></div></div>" +
-      gal + '<div class="contenedor ficha-cuerpo"><div class="ficha-izq">' + datos + nota + texto + incluye + videos + "</div>" + reserva + "</div>" + bloqueOtras;
+      gal + '<div class="contenedor ficha-cuerpo"><div class="ficha-izq">' + datos + nota + texto + incluye + videos + resenas + "</div>" + reserva + "</div>" + bloqueOtras;
 
     fichaAcciones(caja, tp);
 
