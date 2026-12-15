@@ -1,4 +1,113 @@
 {
-  "_ayuda": "SOLO reseñas reales. Una por bloque dentro de \"resenas\": {\"propiedad\": \"V14\", \"nombre\": \"como lo dé el huésped, o su inicial\", \"fecha\": \"marzo 2026\", \"estrellas\": 5 (opcional), \"texto\": \"lo que escribió\", \"origen\": \"Airbnb, Booking, Google, Facebook o Mensaje directo\"}. Después hay que generar y publicar.",
-  "resenas": []
+  "_ayuda": "SOLO reseñas reales y positivas (4 o 5 estrellas, sin quejas), sin nombres de anfitriones ni de propiedades. Una por bloque dentro de \"resenas\": {\"propiedad\": \"V14\", \"nombre\": \"como lo dé el huésped, o su inicial\", \"fecha\": \"marzo 2026\", \"estrellas\": 5 (opcional), \"texto\": \"lo que escribió\", \"origen\": \"Airbnb, Booking, Google, Facebook o Mensaje directo\"}. Para una del negocio, sin propiedad, ponga \"seccion\": \"portada\" o \"yates\". Después hay que generar y publicar.",
+  "resenas": [
+    {
+      "propiedad": "apartamento-l8",
+      "nombre": "Gianni",
+      "fecha": "2026-12-14",
+      "estrellas": 5,
+      "texto": "Excelente inmueble, muy buena ubicación y atención excepcional. Vuelvo a ir en mis próximas vacaciones sin duda. Recomendado!!!",
+      "origen": "Airbnb",
+      "enlace": "https://www.airbnb.com/rooms/1682675569125205769"
+    },
+    {
+      "propiedad": "villa-a12",
+      "nombre": "Angel",
+      "fecha": "2026-10-24",
+      "estrellas": 5,
+      "texto": "Recomendado. Todo bien",
+      "origen": "Airbnb",
+      "enlace": "https://www.airbnb.com/rooms/1363252481385140623"
+    },
+    {
+      "propiedad": "villa-a20",
+      "nombre": "Rosybel",
+      "fecha": "2026-09-15",
+      "estrellas": 5,
+      "texto": "Una estancia maravillosa! El lugar superó por completo nuestras expectativas: es sumamente cómodo y está muy cuidado. Sin embargo, lo que realmente marcó la diferencia fue el servicio del equipo. La atención de las personas que nos apoyaron con la cocina y los detalles del día a día fue excepcional, amables y siempre atentos. Nos hicieron sentir como en casa. Además el lugar se encuentra a 15 min de los embarcaderos del parque nacional Morrocoy, así como de supermercados y pueblo de Tucacas ¡Recomendado con los ojos cerrados!",
+      "origen": "Airbnb",
+      "enlace": "https://www.airbnb.com/rooms/1339273157963770335"
+    },
+    {
+      "propiedad": "villa-a12",
+      "nombre": "Adriana",
+      "fecha": "2026-07-20",
+      "estrellas": 5,
+      "texto": "Excelente",
+      "origen": "Airbnb",
+      "enlace": "https://www.airbnb.com/rooms/1363252481385140623"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Mara",
+      "fecha": "2026-10",
+      "estrellas": 5,
+      "texto": "Excelente Servicio muy profesionales responsables y empáticos,seleccionan muy bien. sus servicios de hospedaje  seguros y confortables,los  servicios náuticos son todos de altura y cuentan con un excelente equipo.Nuestra experiencia es siempre fabulosa,gracias por contar siempre con Ustedes.",
+      "origen": "Google",
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Marianela",
+      "fecha": "2026-10",
+      "estrellas": 5,
+      "texto": "Me encanta su servicio, tienen excelente atención!! Los recomiendo",
+      "origen": "Google",
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Yelixa",
+      "fecha": "2026-10",
+      "estrellas": 5,
+      "texto": "Excelente servicio de playa!\nLas mejores tarifas y la mejor asesoría!!",
+      "origen": "Google",
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "aurisel",
+      "fecha": "2026-10",
+      "estrellas": 5,
+      "texto": "Me encantó la Atención Recibida. Volveré pero con Ustedes. Agradecida",
+      "origen": "Google",
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Mirma",
+      "fecha": "2026-10",
+      "estrellas": 5,
+      "texto": "Excelente experiencia, recomiendo a 100%\nSeriedad y responsabilidad",
+      "origen": "Google",
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Itza",
+      "fecha": "2026-10",
+      "estrellas": 5,
+      "texto": "Un lugar perfecto para descansar ✨❤️",
+      "origen": "Google",
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "GRISEL",
+      "fecha": "2026-10",
+      "estrellas": 5,
+      "texto": "Es un espacio de servicios turísticos confiable y garantizado",
+      "origen": "Google",
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Carolym",
+      "fecha": "2026-10",
+      "estrellas": 5,
+      "texto": "Es una experiencia y un servicio maravilloso.",
+      "origen": "Google",
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+    }
+  ]
 }

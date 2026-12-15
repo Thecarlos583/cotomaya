@@ -1715,3 +1715,24 @@ html:not(.js) [data-compartir-web] { display: none; }
   .resenas-portada .resenas-lista { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 44px; }
   .resenas-portada .resena, .resenas-portada .resena + .resena { padding-top: 30px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10' fill='none' stroke='%23EF7D60' stroke-width='1.6' stroke-linecap='round' opacity='.75'%3E%3Cpath d='M0 5c8-5 16-5 24 0s16 5 24 0'/%3E%3C/svg%3E") repeat-x left 6px; }
 }
+
+/* ---- Dos números de WhatsApp (77, segunda tanda) ---- */
+.wa-dos { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; max-width: 360px; }
+.wa-txt { display: grid; justify-items: start; line-height: 1.2; text-align: left; }
+.wa-txt small { font-size: .84rem; font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.reserva .wa-dos, .reserva-wa .wa-dos, .vacio .wa-dos, .pronto .wa-dos { max-width: none; }
+.hoja-wa .hw-ops { display: grid; gap: 10px; padding-top: 10px; }
+.hoja-wa .boton { width: 100%; }
+.reserva-correo { display: block; min-height: 44px; padding: 8px 0; text-align: center; font-size: .94rem; text-underline-offset: 4px; overflow-wrap: anywhere; }
+@media (min-width: 700px) {
+  .botones .wa-dos, .cierre-texto .wa-dos { flex-direction: row; width: auto; max-width: none; }
+}
+
+/* "Ver más reseñas" */
+.resenas-mas summary { display: inline-flex; align-items: center; min-height: 48px; margin-top: 8px; padding: 10px 22px; border: 1.5px solid var(--dorado); border-radius: 999px; font-weight: 600; cursor: pointer; list-style: none; transition: background-color .18s ease, transform .15s ease; }
+.resenas-mas summary::-webkit-details-marker { display: none; }
+.resenas-mas summary:active { transform: scale(.96); }
+.resenas-mas summary:hover { background: rgba(212,168,81,.16); }
+.resenas-mas .menos, .resenas-mas[open] .mas { display: none; }
+.resenas-mas[open] .menos { display: inline; }
+.resenas-mas[open] summary { margin-bottom: 14px; }

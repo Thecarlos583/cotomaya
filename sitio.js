@@ -228,9 +228,46 @@
 
   /* ------------------------------------------------------------ piezas que se repiten */
   function etiquetaEjemplo(x) { return x.ejemplo === true ? '<span class="ejemplo">Ejemplo</span>' : ""; }
-  function botonWa(texto, mensaje, clase) {
-    return '<a class="boton ' + (clase || "") + '" href="' + esc(waUrl(mensaje)) + '" target="_blank" rel="noopener noreferrer">' + icono("wa") + "<span>" + esc(texto) + "</span></a>";
+  /* Dos números (pedido de María, 14/12): dos botones con el número a la vista y el mismo mensaje.
+     elegir (tarjetas): un solo botón que abre la elección de los dos */
+  function botonWa(texto, mensaje, clase, elegir) {
+    var num2 = CFG.whatsapp_secundario;
+    function uno(numero, visible, extra) {
+      return '<a class="boton ' + (clase || "") + '" href="' + esc(waUrl(mensaje, numero)) + '" target="_blank" rel="noopener noreferrer"' + (extra || "") + ">" + icono("wa") +
+        (visible ? '<span class="wa-txt">' + esc(texto) + "<small>" + esc(visible) + "</small></span>" : "<span>" + esc(texto) + "</span>") + "</a>";
+    }
+    if (!num2) return uno("", "");
+    if (elegir) return uno("", "", ' data-wa-elegir aria-haspopup="dialog"');
+    return '<span class="wa-dos">' + uno("", CFG.whatsapp_principal_visible) + uno(num2, CFG.whatsapp_secundario_visible) + "</span>";
   }
+
+  /* Elección de número: toma el mensaje del enlace que se tocó */
+  safe(function () {
+    var dlg = $("[data-hoja-wa]");
+    if (!dlg || !dlg.showModal) return;
+    var desde = null;
+    function cerrar() { dlg.close(); }
+    dlg.addEventListener("close", function () {
+      if (!$("dialog[open]")) document.documentElement.classList.remove("hoja-abierta");
+      if (desde && desde.focus) desde.focus({ preventScroll: true });
+    });
+    $("[data-hw-cerrar]", dlg).addEventListener("click", cerrar);
+    dlg.addEventListener("click", function (ev) { if (ev.target === dlg) cerrar(); });
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest("[data-wa-elegir]");
+      if (!a || ev.defaultPrevented) return;
+      ev.preventDefault();
+      var texto = (a.getAttribute("href") || "").split("?text=")[1] || "";
+      $$("[data-hw]", dlg).forEach(function (op) {
+        var n = op.getAttribute("data-hw") === "2" ? CFG.whatsapp_secundario : "";
+        op.href = waUrl("", n).replace(/\?text=$/, "") + "?text=" + texto;
+      });
+      desde = a;
+      dlg.showModal();
+      document.documentElement.classList.add("hoja-abierta");
+    });
+    $$("[data-hw]", dlg).forEach(function (op) { op.addEventListener("click", function () { setTimeout(cerrar, 60); }); });
+  });
 
   /* Cada propiedad tiene su página propia (<id>.html, con su título y su foto al compartirla).
      El generador anota en <body data-fichas> cuáles existen; si falta alguna, se usa propiedad.html?id= */
@@ -293,7 +330,7 @@
       '<div class="tour-foto">' + (t.fotos[0] ? img(t.fotos[0], t.carpeta, t.alts[0] || "", "(min-width:900px) 30vw, 84vw", 600) : "") + etiquetaEjemplo(t) +
       (t.duracion ? '<span class="tour-dur">' + icono("reloj") + esc(t.duracion) + "</span>" : "") + "</div>" +
       '<div class="tour-texto"><h3>' + esc(t.nombre) + "</h3>" + (t.resumen ? "<p>" + esc(t.resumen) + "</p>" : "") + incl + precio +
-      botonWa("Consultar disponibilidad", msg("tour", { tour: t.nombre }), "boton-reserva") +
+      botonWa("Consultar disponibilidad", msg("tour", { tour: t.nombre }), "boton-reserva", true) +
       "</div></article>";
   }
   /* Bloque "Muy pronto": nunca tarjetas inventadas */
@@ -306,7 +343,7 @@
   function comun(d) {
     /* Número y mensajes de WhatsApp desde config.json */
     $$("[data-wa]").forEach(function (a) {
-      if (a.dataset.wa === "general") a.href = waUrl(msg("general"));
+      if (a.dataset.wa === "general") a.href = waUrl(msg("general"), a.dataset.waNum === "2" ? CFG.whatsapp_secundario : "");
       if (a.dataset.wa === "secundario") {
         if (!CFG.whatsapp_secundario) { a.hidden = true; return; }
         a.href = waUrl(msg("general"), CFG.whatsapp_secundario);
@@ -800,6 +837,7 @@
       }).join("") + '</div><div class="reserva-wa"><p>¿No la encuentra disponible en las plataformas? Escríbanos por WhatsApp</p>' +
         botonWa("Escribir por WhatsApp", mensaje, "boton-wa") + "</div>"
         : "<p>Escríbanos por WhatsApp con sus fechas y le confirmamos la disponibilidad.</p>" + botonWa("Consultar por WhatsApp", mensaje, "boton-wa")) +
+      (CFG.correo_reservas ? '<a class="reserva-correo" href="mailto:' + esc(CFG.correo_reservas) + "?subject=" + encodeURIComponent("Reserva: " + tp[0]) + '">O escríbanos al correo <b>' + esc(CFG.correo_reservas) + "</b></a>" : "") +
       (p.ubicacion_maps ? '<a class="boton boton-claro" href="' + esc(p.ubicacion_maps) + '" target="_blank" rel="noopener noreferrer">' + icono("mapa") + "<span>Ver en Google Maps</span></a>" : "") +
       '<button type="button" class="compartir compartir-reserva" data-compartir-web aria-haspopup="dialog">' + icono("compartir") + "<span>Compartir este hospedaje</span></button>" +
       "</aside>";
@@ -1386,7 +1424,7 @@
         lineas.push((f.en_mensaje || f.etiqueta || f.id) + ": " + x);
       });
       enviar.href = waUrl(lineas.join("\n"));
-      avisoV.textContent = "Listo: le abrimos WhatsApp con su pedido. Si no se abrió, toque de nuevo el botón.";
+      avisoV.textContent = CFG.whatsapp_secundario ? "Listo: elija a cuál de los dos números enviar su pedido." : "Listo: le abrimos WhatsApp con su pedido. Si no se abrió, toque de nuevo el botón.";
       avisoV.className = "hv-aviso hv-listo";
     });
     return { abrir: abrir };
@@ -1704,7 +1742,7 @@
       if (!z) { ficha.innerHTML = fichaInicial; return; }
       var props = deZona(d, z.id), foto = fotoZona(d, z);
       var boton = z.proximamente
-        ? botonWa("Quiero saber cuando abra", msg("proximamente", { zona: z.nombre }), "boton-chico")
+        ? botonWa("Quiero saber cuando abra", msg("proximamente", { zona: z.nombre }), "boton-chico", true)
         : '<a class="boton boton-chico" href="destino.html?z=' + encodeURIComponent(z.id) + '">Ver hospedajes' + icono("flecha") + "</a>";
       ficha.innerHTML = '<div class="mapa-ficha-caja">' + (foto ? '<div class="mapa-ficha-foto">' + img(foto.r, foto.carpeta, foto.alt || z.nombre, "(min-width:900px) 18vw, 40vw", 600) + "</div>" : "") +
         '<div class="mapa-ficha-texto"><h3>' + esc(z.nombre) + (z.proximamente ? ' <span class="pronto-sello">Próximamente</span>' : "") + "</h3>" +
@@ -1788,7 +1826,7 @@
       (b.tipo ? '<span class="tarjeta-cat">' + esc(b.tipo.charAt(0).toUpperCase() + b.tipo.slice(1)) + "</span>" : "") + "</div>" +
       '<div class="tarjeta-texto"><h3>' + esc(b.nombre) + "</h3>" + (b.descripcion ? '<p class="tarjeta-resumen">' + esc(b.descripcion) + "</p>" : "") +
       (datos.length ? '<p class="tarjeta-datos">' + datos.join("") + "</p>" : "") + lineasHtml + incluyeHtml + tarifa() +
-      '<div class="tarjeta-acciones">' + botonWa("Consultar disponibilidad", mensaje, "boton-reserva") + botonCompartir("tours#" + b.id, b.nombre, "compartir-bajo", "Compartir este paseo") + "</div>" +
+      '<div class="tarjeta-acciones">' + botonWa("Consultar disponibilidad", mensaje, "boton-reserva", true) + botonCompartir("tours#" + b.id, b.nombre, "compartir-bajo", "Compartir este paseo") + "</div>" +
       opinionesNautica() + "</div></article>";
   }
   /* Opiniones en Google de los tours náuticos (config.opiniones_nautica), al final de cada tarjeta. Sin estrellas ni números */
