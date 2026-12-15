@@ -241,6 +241,34 @@
     return '<span class="wa-dos">' + uno("", CFG.whatsapp_principal_visible) + uno(num2, CFG.whatsapp_secundario_visible) + "</span>";
   }
 
+  /* Captura original de una reseña: se baja solo al tocar. Sin JavaScript el enlace abre la imagen */
+  safe(function () {
+    var dlg = $("[data-visor-captura]");
+    if (!dlg || !dlg.showModal) return;
+    var img_ = $("[data-vc-img]", dlg), desde = null;
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest("[data-captura]");
+      if (!a) return;
+      ev.preventDefault();
+      desde = a;
+      img_.src = a.getAttribute("href");
+      img_.alt = "Captura: " + a.getAttribute("data-captura");
+      $("[data-vc-titulo]", dlg).textContent = a.getAttribute("data-captura");
+      dlg.showModal();
+      document.documentElement.classList.add("hoja-abierta");
+    });
+    /* Tocar la captura la agranda (en el teléfono la letra queda chica) */
+    img_.addEventListener("click", function () { dlg.classList.toggle("grande"); });
+    dlg.addEventListener("close", function () { dlg.classList.remove("grande"); });
+    $("[data-vc-cerrar]", dlg).addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () {
+      document.documentElement.classList.remove("hoja-abierta");
+      img_.removeAttribute("src");
+      if (desde) desde.focus({ preventScroll: true });
+    });
+  });
+
   /* Elección de número: toma el mensaje del enlace que se tocó */
   safe(function () {
     var dlg = $("[data-hoja-wa]");

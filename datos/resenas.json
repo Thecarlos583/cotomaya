@@ -1,5 +1,5 @@
 {
-  "_ayuda": "SOLO reseñas reales y positivas (4 o 5 estrellas, sin quejas), sin nombres de anfitriones ni de propiedades. Una por bloque dentro de \"resenas\": {\"propiedad\": \"V14\", \"nombre\": \"como lo dé el huésped, o su inicial\", \"fecha\": \"marzo 2026\", \"estrellas\": 5 (opcional), \"texto\": \"lo que escribió\", \"origen\": \"Airbnb, Booking, Google, Facebook o Mensaje directo\"}. Para una del negocio, sin propiedad, ponga \"seccion\": \"portada\" o \"yates\". Después hay que generar y publicar.",
+  "_ayuda": "SOLO reseñas reales y positivas (4 o 5 estrellas, sin quejas), sin nombres de anfitriones ni de propiedades. Una por bloque dentro de \"resenas\": {\"propiedad\": \"V14\", \"nombre\": \"como lo dé el huésped, o su inicial\", \"fecha\": \"marzo 2026\", \"estrellas\": 5 (opcional), \"texto\": \"lo que escribió\", \"origen\": \"Airbnb, Booking, Google, Facebook o Mensaje directo\"}. Para una del negocio, sin propiedad, ponga \"seccion\": \"portada\" o \"yates\". Después hay que generar y publicar. \"captura\" (opcional): recorte REAL de esa reseña en fotos/resenas/, con la foto y el apellido tapados.",
   "resenas": [
     {
       "propiedad": "apartamento-l8",
@@ -8,7 +8,8 @@
       "estrellas": 5,
       "texto": "Excelente inmueble, muy buena ubicación y atención excepcional. Vuelvo a ir en mis próximas vacaciones sin duda. Recomendado!!!",
       "origen": "Airbnb",
-      "enlace": "https://www.airbnb.com/rooms/1682675569125205769"
+      "enlace": "https://www.airbnb.com/rooms/1682675569125205769",
+      "captura": "fotos/resenas/airbnb-gianni-2026-12-14.webp"
     },
     {
       "propiedad": "villa-a12",
@@ -17,7 +18,8 @@
       "estrellas": 5,
       "texto": "Recomendado. Todo bien",
       "origen": "Airbnb",
-      "enlace": "https://www.airbnb.com/rooms/1363252481385140623"
+      "enlace": "https://www.airbnb.com/rooms/1363252481385140623",
+      "captura": "fotos/resenas/airbnb-angel-2026-10-24.webp"
     },
     {
       "propiedad": "villa-a20",
@@ -26,7 +28,8 @@
       "estrellas": 5,
       "texto": "Una estancia maravillosa! El lugar superó por completo nuestras expectativas: es sumamente cómodo y está muy cuidado. Sin embargo, lo que realmente marcó la diferencia fue el servicio del equipo. La atención de las personas que nos apoyaron con la cocina y los detalles del día a día fue excepcional, amables y siempre atentos. Nos hicieron sentir como en casa. Además el lugar se encuentra a 15 min de los embarcaderos del parque nacional Morrocoy, así como de supermercados y pueblo de Tucacas ¡Recomendado con los ojos cerrados!",
       "origen": "Airbnb",
-      "enlace": "https://www.airbnb.com/rooms/1339273157963770335"
+      "enlace": "https://www.airbnb.com/rooms/1339273157963770335",
+      "captura": "fotos/resenas/airbnb-rosybel-2026-09-15.webp"
     },
     {
       "propiedad": "villa-a12",
@@ -35,7 +38,8 @@
       "estrellas": 5,
       "texto": "Excelente",
       "origen": "Airbnb",
-      "enlace": "https://www.airbnb.com/rooms/1363252481385140623"
+      "enlace": "https://www.airbnb.com/rooms/1363252481385140623",
+      "captura": "fotos/resenas/airbnb-adriana-2026-07-20.webp"
     },
     {
       "seccion": "portada",
@@ -44,7 +48,8 @@
       "estrellas": 5,
       "texto": "Excelente Servicio muy profesionales responsables y empáticos,seleccionan muy bien. sus servicios de hospedaje  seguros y confortables,los  servicios náuticos son todos de altura y cuentan con un excelente equipo.Nuestra experiencia es siempre fabulosa,gracias por contar siempre con Ustedes.",
       "origen": "Google",
-      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411",
+      "captura": "fotos/resenas/google-mara-2026-10.webp"
     },
     {
       "seccion": "portada",
@@ -53,7 +58,8 @@
       "estrellas": 5,
       "texto": "Me encanta su servicio, tienen excelente atención!! Los recomiendo",
       "origen": "Google",
-      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411",
+      "captura": "fotos/resenas/google-marianela-2026-10.webp"
     },
     {
       "seccion": "portada",
@@ -62,7 +68,8 @@
       "estrellas": 5,
       "texto": "Excelente servicio de playa!\nLas mejores tarifas y la mejor asesoría!!",
       "origen": "Google",
-      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411",
+      "captura": "fotos/resenas/google-yelixa-2026-10.webp"
     },
     {
       "seccion": "portada",
@@ -71,7 +78,8 @@
       "estrellas": 5,
       "texto": "Me encantó la Atención Recibida. Volveré pero con Ustedes. Agradecida",
       "origen": "Google",
-      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411",
+      "captura": "fotos/resenas/google-aurisel-2026-10.webp"
     },
     {
       "seccion": "portada",
@@ -80,7 +88,8 @@
       "estrellas": 5,
       "texto": "Excelente experiencia, recomiendo a 100%\nSeriedad y responsabilidad",
       "origen": "Google",
-      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411",
+      "captura": "fotos/resenas/google-mirma-2026-10.webp"
     },
     {
       "seccion": "portada",
@@ -89,7 +98,8 @@
       "estrellas": 5,
       "texto": "Un lugar perfecto para descansar ✨❤️",
       "origen": "Google",
-      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411",
+      "captura": "fotos/resenas/google-itza-2026-10.webp"
     },
     {
       "seccion": "portada",
@@ -98,7 +108,8 @@
       "estrellas": 5,
       "texto": "Es un espacio de servicios turísticos confiable y garantizado",
       "origen": "Google",
-      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411",
+      "captura": "fotos/resenas/google-grisel-2026-10.webp"
     },
     {
       "seccion": "portada",
@@ -107,7 +118,78 @@
       "estrellas": 5,
       "texto": "Es una experiencia y un servicio maravilloso.",
       "origen": "Google",
-      "enlace": "https://www.google.com/maps?cid=15059582048471201411"
+      "enlace": "https://www.google.com/maps?cid=15059582048471201411",
+      "captura": "fotos/resenas/google-carolym-2026-10.webp"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Manuel",
+      "fecha": "2026-07-27",
+      "estrellas": 5,
+      "texto": "Excelente lugar",
+      "origen": "Airbnb",
+      "enlace": "https://www.airbnb.com/users/profile/1463316642460000217",
+      "captura": "fotos/resenas/airbnb-manuel-2026-07-27.webp"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Julio",
+      "fecha": "2026-06-07",
+      "estrellas": 5,
+      "texto": "Excelente sitio para pasarla en Chichiriviche, lo que nos que más nos gustó es el acceso a las lanchas a lado del edificio. Los espacios del apartamento son amplios y cómodos. Lo recomiendo totalmente.",
+      "origen": "Airbnb",
+      "enlace": "https://www.airbnb.com/users/profile/1463316642460000217",
+      "captura": "fotos/resenas/airbnb-julio-2026-06-07.webp"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Yessica",
+      "fecha": "2025-12-08",
+      "estrellas": 5,
+      "texto": "Excelente estadía, mis familiares pasaron un muy buen fin de semana hospedados. Sin duda volvería a reservar",
+      "origen": "Airbnb",
+      "enlace": "https://www.airbnb.com/users/profile/1463316642460000217",
+      "captura": "fotos/resenas/airbnb-yessica-2025-12-08.webp"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Isabella",
+      "fecha": "2025-09-26",
+      "estrellas": 5,
+      "texto": "El proceso de reserva fue sencillo y aclararon mis dudas. Tienen agua, planta eléctrica y te entregan en departamento con agua potable, te asesoran según tu plan de viaje y te apoyan en la gestión e itinerarios.\n\nLos recomiendo y las playas increíbles!",
+      "origen": "Airbnb",
+      "enlace": "https://www.airbnb.com/users/profile/1463316642460000217",
+      "captura": "fotos/resenas/airbnb-isabella-2025-09-26.webp"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Luis Octavio",
+      "fecha": "2025-09-21",
+      "estrellas": 4,
+      "texto": "Fue muy amable y atenta en todo momento.",
+      "origen": "Airbnb",
+      "enlace": "https://www.airbnb.com/users/profile/1463316642460000217",
+      "captura": "fotos/resenas/airbnb-luis-octavio-2025-09-21.webp"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Marc",
+      "fecha": "2023-07-15",
+      "estrellas": 5,
+      "texto": "Thank you for the wonderful tour and room.",
+      "origen": "Airbnb",
+      "enlace": "https://www.airbnb.com/users/profile/1463316642460000217",
+      "captura": "fotos/resenas/airbnb-marc-2023-07-15.webp"
+    },
+    {
+      "seccion": "portada",
+      "nombre": "Ray",
+      "fecha": "2023-06-28",
+      "estrellas": 5,
+      "texto": "Excellent host, always willing to help and accurate information on what to do. Very clean place, a bit far from the activities but worth what you pay especially if you don't plan to spend a lot of time there. I would recommend it for a short stay.",
+      "origen": "Airbnb",
+      "enlace": "https://www.airbnb.com/users/profile/1463316642460000217",
+      "captura": "fotos/resenas/airbnb-ray-2023-06-28.webp"
     }
   ]
 }
