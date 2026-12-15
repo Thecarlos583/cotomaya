@@ -30,7 +30,7 @@
 ## Pendiente
 - 14-12: pedir a María el correo de reservas (se pone en `datos/config.json`, `correo_reservas`, y se genera).
 - 14-12: preguntar a María si quiere publicar las reseñas que nombran a Alberto, Cecilia, Adriana o a ella (hoy fuera).
-- Airbnb: L7, V20, M8, C10 y M15 no abrieron la publicación (llevan a la portada de Airbnb): revisar en su cuenta si están desactivadas. Con eso, sus botones "Reservar en Airbnb" podrían no estar funcionando.
+- Airbnb: L7, V20, M8, C10 y M15 no cargaron en la lectura (salió la página genérica de Airbnb): abrir sus botones "Reservar en Airbnb" y revisar en la cuenta si están desactivadas.
 - 14-12 (prompt 77, parte 2, en espera): falta que María diga qué es la "pestaña de menú" (menú de navegación o carta de comidas y bebidas).
 - 14-12 (prompt 77, parte 3, en espera): falta el código o nombre de la propiedad de las fotos y el video de "5 habitaciones, 5 baños".
 - 07-12, preguntar a María: 1) la frase cortada "Niños mayores de 3 años cuentan..." (no se publicó); 2) zona del apartamento TP10; 3) si "Gran Marina" puede salir en el título o prefiere "Apartamento TP10"; 4) camas del TP10: Queen, matrimonial y 2 literas individuales no suman 10 claramente; 5) código y número de baños del town house; 6) foto original de María Benavides (hoy es recorte de una captura, 378 px); 7) si María Benavides y la "María Eugenia" de Quiénes somos son la misma persona (hoy salen como dos fichas).
