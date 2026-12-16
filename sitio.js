@@ -297,6 +297,113 @@
     $$("[data-hw]", dlg).forEach(function (op) { op.addEventListener("click", function () { setTimeout(cerrar, 60); }); });
   });
 
+  /* Menú de tres barritas (77b): el mismo panel en teléfono y computadora. Lo abren el botón de la cabecera y el de la barra.
+     Es un <dialog> modal: el resto de la página queda inerte (el foco no sale del panel) y Escape lo cierra. */
+  safe(function () {
+    var dlg = $("[data-menu]"), botones = $$("[data-menu-abrir]");
+    if (!dlg || !botones.length) return;
+    if (!dlg.showModal) { botones.forEach(function (b) { b.hidden = true; }); return; }  /* navegador muy viejo: queda la barra y el pie */
+    var caja = $("[data-menu-caja]", dlg), campo = $("[data-menu-buscar]", dlg), desde = null, cerrando = false;
+    function marcar(si) { botones.forEach(function (b) { b.setAttribute("aria-expanded", si ? "true" : "false"); }); }
+    function abrir(b) {
+      if (dlg.open) return;
+      desde = b; cerrando = false;
+      dlg.classList.remove("saliendo");
+      dlg.showModal();
+      document.documentElement.classList.add("hoja-abierta");
+      marcar(true);
+      /* el foco va al botón de cerrar (no al buscador: en el teléfono abriría el teclado) */
+      var x = $("[data-menu-cerrar]", dlg); if (x) x.focus({ preventScroll: true });
+    }
+    function cerrar(rapido) {
+      if (!dlg.open || cerrando) return;
+      if (rapido || quieto) { dlg.close(); return; }
+      cerrando = true;
+      dlg.classList.add("saliendo");
+      setTimeout(function () { dlg.close(); }, 200);
+    }
+    dlg.addEventListener("close", function () {
+      cerrando = false;
+      dlg.classList.remove("saliendo");
+      if (caja) caja.style.transform = "";
+      marcar(false);
+      if (campo && campo.value) { campo.value = ""; filtrar(); }
+      if (!$("dialog[open]")) {
+        document.documentElement.classList.remove("hoja-abierta");
+        if (desde && desde.focus) desde.focus({ preventScroll: true });
+      }
+    });
+    dlg.addEventListener("cancel", function (ev) { ev.preventDefault(); cerrar(); });  /* Escape, con su animación */
+    dlg.addEventListener("click", function (ev) {
+      if (ev.target === dlg) { cerrar(); return; }  /* tocar fuera del panel */
+      if (ev.target.closest("[data-menu-cerrar]")) { cerrar(); return; }
+      /* un enlace o Compartir: el panel se cierra al instante y sigue lo que se tocó */
+      if (ev.target.closest("a[href], [data-compartir-web]")) cerrar(true);
+    });
+    botones.forEach(function (b) { b.addEventListener("click", function () { abrir(b); }); });
+    /* al volver con el botón Atrás (página guardada en memoria) el panel no debe seguir abierto */
+    window.addEventListener("pageshow", function () { if (dlg.open) dlg.close(); });
+
+    /* Deslizar hacia abajo desde el borde de arriba del panel lo cierra (teléfono) */
+    var asa = $("[data-menu-asa]", dlg), y0 = null, dy = 0;
+    if (asa && caja) {
+      asa.addEventListener("touchstart", function (ev) { y0 = ev.touches[0].clientY; dy = 0; caja.style.transition = "none"; }, { passive: true });
+      asa.addEventListener("touchmove", function (ev) {
+        if (y0 === null) return;
+        dy = Math.max(0, ev.touches[0].clientY - y0);
+        caja.style.transform = "translateY(" + dy + "px)";
+      }, { passive: true });
+      asa.addEventListener("touchend", function () {
+        if (y0 === null) return;
+        y0 = null; caja.style.transition = "";
+        if (dy > 90) cerrar(true); else caja.style.transform = "";
+      });
+    }
+
+    /* Buscador: filtra las páginas, los accesos y los hospedajes (por nombre, código o zona) mientras se escribe */
+    var vacio = $("[data-menu-vacio]", dlg), listaProps = $("[data-menu-props]", dlg);
+    function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim(); }
+    function coincide(el, palabras) {
+      var t = el.getAttribute("data-buscar") || "";
+      return palabras.every(function (p) { return t.indexOf(p) > -1; });
+    }
+    function filtrar() {
+      var q = norm(campo ? campo.value : ""), palabras = q ? q.split(/\s+/) : [], hay = 0;
+      dlg.classList.toggle("buscando", !!q);
+      $$(".mp-item", dlg).forEach(function (li) {
+        var principal = $(".mp-ir", li), chips = $$(".mp-chip", li);
+        var siPrincipal = !q || coincide(principal, palabras), alguno = false;
+        chips.forEach(function (c) { var si = !q || siPrincipal || coincide(c, palabras); c.hidden = !si; if (si && q && !siPrincipal) alguno = true; });
+        li.hidden = !(siPrincipal || alguno);
+        if (!li.hidden && q) hay++;
+      });
+      $$(".mp-grupo", dlg).forEach(function (g) {
+        var vistos = 0;
+        $$("a[data-buscar]", g).forEach(function (a) { var si = !q || coincide(a, palabras); a.hidden = !si; if (si) vistos++; });
+        g.hidden = !vistos; if (q) hay += vistos;
+      });
+      var nProps = 0;
+      if (listaProps) {
+        $$("li", listaProps).forEach(function (li) {
+          var si = !!q && nProps < 8 && coincide($("a", li), palabras);
+          li.hidden = !si; if (si) nProps++;
+        });
+        listaProps.hidden = !nProps; hay += nProps;
+      }
+      if (vacio) vacio.hidden = !q || hay > 0;
+    }
+    if (campo) {
+      campo.addEventListener("input", filtrar);
+      /* Enter: abre el primer resultado */
+      campo.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter") return;
+        ev.preventDefault();
+        var primero = $$(".mp-props a, .mp-ir, .mp-chip, .mp-grupo a", dlg).filter(function (a) { return a.offsetParent !== null; })[0];
+        if (campo.value.trim() && primero) primero.click();
+      });
+    }
+  });
+
   /* Cada propiedad tiene su página propia (<id>.html, con su título y su foto al compartirla).
      El generador anota en <body data-fichas> cuáles existen; si falta alguna, se usa propiedad.html?id= */
   var FICHAS = (document.body.getAttribute("data-fichas") || "").split(" ").filter(Boolean);
@@ -412,7 +519,8 @@
   /* Cabecera, estela de avance y fotos con paralaje */
   safe(function () {
     var cab = $("[data-cabecera]"), estela = $("[data-estela]");
-    var capas = $$("[data-paralaje]"), pendiente = false;
+    /* 77b: sin paralaje (regla: nada atado al scroll). Las fotos de cabecera y cierre quedan quietas */
+    var capas = [], pendiente = false;
     function pintar() {
       pendiente = false;
       var y = window.scrollY, alto = document.documentElement.scrollHeight - window.innerHeight;
@@ -1503,6 +1611,7 @@
 
   /* Portada: el sol se hunde y las tres olas se separan al bajar (paralaje leve) */
   safe(function () {
+    return;  /* 77b: apagado (regla: nada atado al scroll); el sol y las olas quedan quietos al bajar */
     var port = $("[data-atardecer]"); if (!port || quieto || !pc.matches) return;  /* en el teléfono, quietos: así nunca se cruzan con los botones */
     var capas = $$("[data-vel]", port), pend = false;
     function pintar() {
