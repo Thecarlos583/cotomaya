@@ -1702,15 +1702,69 @@
   function olasVivas() {
     var todas = $$(".ola-anima");
     if (quieto || !todas.length || !("IntersectionObserver" in window)) return;
-    var vis = new Map();
+    var vis = new Map(), dueno = new Map();
+    /* 77c: en el teléfono el atardecer de la portada es display:contents (no tiene caja) y el observador nunca lo veía:
+       sus tres olas quedaban pausadas. Se observa entonces su primera ola, que sí tiene caja */
+    function caja(o) { return getComputedStyle(o).display === "contents" ? ($(".ola-capa", o) || o) : o; }
     var io = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) { if (en.isIntersecting) vis.set(en.target, en.intersectionRatio); else vis.delete(en.target); });
+      ents.forEach(function (en) { var o = dueno.get(en.target) || en.target; if (en.isIntersecting) vis.set(o, en.intersectionRatio); else vis.delete(o); });
       var mejor = null, r = -1;
       vis.forEach(function (v, k) { if (v > r) { r = v; mejor = k; } });
       todas.forEach(function (o) { o.classList.toggle("viva", o === mejor); });
     }, { threshold: [0, .2, .4, .6, .8, 1] });
-    todas.forEach(function (o) { io.observe(o); });
+    todas.forEach(function (o) { var c = caja(o); dueno.set(c, o); io.observe(c); });
   }
+
+  /* 77c: cinta que pasa sola. Las tiras de fotos que se deslizan de lado (tipos de lugar y destinos) avanzan una tarjeta
+     cada 3,5 s mientras están a la vista; en la computadora solo donde hay más de las que caben. Se mueve la tira,
+     nunca la página. Al primer toque, rueda o foco del visitante, esa tira se queda quieta para siempre. */
+  function cintas() {
+    if (quieto || !("IntersectionObserver" in window)) return;
+    $$(".tipos, .rejilla-destinos").forEach(function (t) {
+      if (t.dataset.cinta) return;
+      t.dataset.cinta = "1";
+      var reloj = null, quieta = false;
+      function parar() { quieta = true; clearInterval(reloj); reloj = null; }
+      function paso() {
+        if (document.hidden || quieta) return;
+        var sobra = t.scrollWidth - t.clientWidth;
+        if (sobra < 8) return;
+        var h = t.children[0], gap = parseFloat(getComputedStyle(t).columnGap) || 0;
+        var ancho = h ? h.getBoundingClientRect().width + gap : t.clientWidth * .8;
+        if (t.scrollLeft >= sobra - 4) t.scrollTo({ left: 0, behavior: "smooth" });
+        else t.scrollBy({ left: ancho, behavior: "smooth" });
+      }
+      ["pointerdown", "touchstart", "wheel", "focusin", "keydown"].forEach(function (n) { t.addEventListener(n, parar, { passive: true }); });
+      var nav = t.previousElementSibling && $(".galeria-flechas", t.previousElementSibling);
+      if (nav) nav.addEventListener("click", parar);
+      new IntersectionObserver(function (en) {
+        if (quieta) return;
+        if (en[0].intersectionRatio >= .6) { if (!reloj) reloj = setInterval(paso, 3500); }
+        else { clearInterval(reloj); reloj = null; }
+      }, { threshold: [0, .6] }).observe(t);
+    });
+  }
+
+  /* 77c: lo que en la computadora reacciona al mouse (las tarjetas se inclinan), en el teléfono reacciona al dedo:
+     la tarjeta se hunde un poco hacia el punto donde se toca y vuelve al soltar. Si el dedo se arrastra (para deslizar), se suelta */
+  safe(function () {
+    if (quieto || finoMouse) return;
+    var t = null, x0 = 0, y0 = 0;
+    function soltar() { if (t) { t.classList.remove("tocada"); t.style.removeProperty("--tx"); t.style.removeProperty("--ty"); t = null; } }
+    document.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType === "mouse") return;
+      var c = ev.target.closest && ev.target.closest(".tarjeta, .tipo, .destino, .servicio, .qs-tarjeta, .tour, .barco");
+      if (!c) return;
+      soltar();
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--tx", (((ev.clientX - r.left) / r.width - .5) * 5).toFixed(2) + "deg");
+      c.style.setProperty("--ty", (((ev.clientY - r.top) / r.height - .5) * -4).toFixed(2) + "deg");
+      c.classList.add("tocada"); t = c; x0 = ev.clientX; y0 = ev.clientY;
+    }, { passive: true });
+    document.addEventListener("pointermove", function (ev) { if (t && (Math.abs(ev.clientX - x0) > 10 || Math.abs(ev.clientY - y0) > 10)) soltar(); }, { passive: true });
+    ["pointerup", "pointercancel"].forEach(function (n) { document.addEventListener(n, function () { setTimeout(soltar, 140); }, { passive: true }); });
+    window.addEventListener("scroll", soltar, { passive: true });
+  });
 
   /* Mapa de destinos: un punto por zona (datos/destinos.json → coordenadas). Al tocar un destino el mapa se acerca;
      las zonas muy juntas (las de Falcón) salen como un solo punto que se abre en abanico. La ficha muestra el destino elegido. */
@@ -2016,5 +2070,6 @@
     if (PAGINA === "viajes") safe(function () { PAGINAS.tours(d); });
     safe(flechasGaleria);
     safe(olas);
+    safe(cintas);
   });
 })();

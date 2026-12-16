@@ -1924,3 +1924,39 @@ html:not(.js) [data-compartir-web] { display: none; }
 /* La ola de arriba de la franja (34 px en el teléfono, 52 px en la computadora) no debe pisar el texto */
 .pm-franja { padding-top: 58px; padding-bottom: 44px; }
 @media (min-width: 900px) { .pm-franja { padding-top: 80px; padding-bottom: 60px; } }
+
+/* ================================================================
+   77c (15-12-2026): el teléfono con la misma vida que la computadora.
+   Todo corre solo o responde al dedo; nada depende del scroll. Solo transform y opacity.
+   ================================================================ */
+/* El sol se mece despacio sobre el mar, en las dos versiones (después de subir al cargar) */
+.sol-sube { animation: sol-sube 2.4s cubic-bezier(.2,.7,.2,1) both, sol-mece 9s ease-in-out 2.4s infinite alternate; }
+@keyframes sol-mece { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(3.5%) rotate(-1.2deg); } }
+@media (max-width: 899px) {
+  .portada-viva .sol-sube { animation-name: sol-sube-tel, sol-mece; }
+}
+
+/* Entrada suave de la portada al cargar: después del titular llegan el texto y los botones */
+.js .portada-inicio .portada-cielo > p { animation: entra-suave .8s cubic-bezier(.2,.7,.2,1) .55s both; }
+.js .portada-inicio .portada-pie > * { animation: entra-suave .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: .8s; }
+.js .portada-inicio .portada-pie > * + * { animation-delay: .95s; }
+.js .portada-inicio .portada-pie > * + * + * { animation-delay: 1.1s; }
+@keyframes entra-suave { from { opacity: 0; transform: translateY(14px); } }
+
+/* Respuesta al dedo (en pantallas sin mouse): lo mismo que en la computadora pasa al pasar el mouse */
+@media (hover: none) {
+  .tarjeta, .tipo, .destino, .servicio, .qs-tarjeta, .tour, .barco { transition: transform .22s cubic-bezier(.2,.7,.2,1); }
+  .tocada { transform: perspective(800px) rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg)) scale(.975) !important; }
+  .tipo img, .tarjeta-foto img, .tour-foto img, .destino > img, .qs-tarjeta-foto img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .tipo.tocada img, .tour.tocada .tour-foto img, .destino.tocada > img, .qs-tarjeta.tocada .qs-tarjeta-foto img, .tarjeta.tocada .t-pista img { transform: scale(1.06); }
+  .oscuro .tarjeta.tocada { border-color: var(--dorado); }
+  .tarjeta .boton:active .ic, .servicio:active .servicio-ir .ic, .qs-tarjeta:active .qs-ir .ic { transform: translateX(4px); }
+  .boton:active, .zona-chip:active, .mp-chip:active, .resenas-mas summary:active { transform: scale(.96); }
+  .boton { transition: transform .15s ease, background-color .18s ease; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-sube, .portada-viva .sol-sube { animation: none; }
+  .js .portada-inicio .portada-cielo > p, .js .portada-inicio .portada-pie > * { animation: none; }
+  .tocada { transform: none !important; }
+}

@@ -33,6 +33,9 @@
   - Cabecera: logo, Hospedajes, Tours y yates, Viajes, Destinos, Reservar y Menú (Compartir pasó al menú; sigue en el pie, Quiénes somos y tarjetas). Teléfono: logo y Menú. Barra: Inicio, Hospedajes, Yates, Viajes, Menú.
   - Portada nueva: portada, buscador, tipos, destacadas, Yates y lanchas, Viajes, Destinos, reseñas, Cómo reservar (sin botones repetidos), franja de Property Managers, cierre. El mapa "Dónde estamos" quedó solo en Destinos; Property Managers completo pasó a Quiénes somos (la franja conserva el ancla `#property-managers`). Teléfono: de 10 177 a 8 459 px.
   - Paralaje apagado (fotos de cabecera, cierre y sol de la portada quietas al bajar). Sin cambios de textos, reseñas, fichas, paleta, logo ni direcciones.
+- 15-12 (77c, pedido de Carlos: "en el teléfono está todo estático"). VERSION 20261215b, build 77c-20261215-2214, regreso: etiqueta `antes-de-animar-telefono` (aquí y `cotomaya-antes-de-animar-telefono` en archivo-claude-code). Lista completa en `docs/orden-y-menu-77b.md` de la fuente.
+  - Estaba apagado en el teléfono: las tres olas de la portada (el atardecer es `display: contents` y el observador de "la ola más visible" no lo veía), la inclinación de tarjetas con el mouse y todo lo que solo pasaba con `:hover`.
+  - Ahora, en las dos versiones: olas de la portada en movimiento, el sol se mece sobre el mar, entrada suave del texto y los botones de la portada, cinta que pasa sola cada 3,5 s en tipos de lugar y destinos (se queda quieta al primer toque), tarjetas que se hunden hacia el dedo con la foto que se acerca, botones y chips que se aprietan. Nada atado al scroll; nada nuevo pesado en Yates; movimiento reducido lo apaga.
 
 ## Pendiente
 - 14-12: pedir a María el correo de reservas (se pone en `datos/config.json`, `correo_reservas`, y se genera).
