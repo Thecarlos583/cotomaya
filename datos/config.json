@@ -63,7 +63,7 @@
   },
   "mensajes": {
     "general": "Hola Cotomaya, requiero información",
-    "propiedad": "Hola, me interesa la propiedad \"{propiedad}\" en {zona}. ¿Tienen disponibilidad para…?",
+    "propiedad": "Hola, me interesa {propiedad} en {zona}. ¿Tienen disponibilidad para…?",
     "tour": "Hola, me interesa {tour} con Cotomaya Venezuela. ¿Qué fechas tienen disponibles?",
     "zona": "Hola, quisiera opciones de hospedaje en {zona} con Cotomaya Venezuela.",
     "proximamente": "Hola, quiero saber cuando abran hospedajes en {zona} con Cotomaya Venezuela.",

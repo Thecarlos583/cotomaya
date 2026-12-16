@@ -898,7 +898,7 @@
   }
   function altFoto(p, k) {
     var a = p.alts[k] && p.alts[k] !== "Foto de la propiedad" ? p.alts[k] : nombreTipo(p.tipo);
-    return a + (p.zona ? " en " + nombreZona(D_ACTUAL, p.zona) : "") + ", foto " + (k + 1) + " de " + p.fotos.length;
+    return a + ", " + tituloProp(p)[0] + (p.zona ? " en " + nombreZona(D_ACTUAL, p.zona) : "") + ", foto " + (k + 1) + " de " + p.fotos.length;
   }
   var D_ACTUAL = null;
   function noDisponible(caja, titulo, texto) {
@@ -935,7 +935,7 @@
     document.title = tp[0] + " · " + (CFG.marca || "Cotomaya Venezuela");
     var md = $('meta[name="description"]'); if (md && p.resumen) md.setAttribute("content", p.resumen);
     var cat = categoria(p.categoria), dest = d.porDestino[p.destino], zona = nombreZona(d, p.zona), amb = d.porAmbito[p.ambito];
-    var mensaje = msg("propiedad", { propiedad: tp[0], zona: zona || "{zona}" });
+    var mensaje = msg("propiedad", { propiedad: tp[0] + (String(p.codigo || "").trim() ? " (código " + String(p.codigo).trim() + ")" : ""), zona: zona || "{zona}" });  /* el código va solo en el mensaje, para que la clienta identifique la propiedad */
     if (!zona) mensaje = mensaje.replace(" en {zona}", "");  /* zona por confirmar */
 
     /* Galería: en el teléfono se desliza con el dedo; en la computadora, mosaico de 5 y visor con todas */

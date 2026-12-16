@@ -240,8 +240,8 @@
     "ubicacion_maps": ""
   },
   {
-    "id": "casa-v20",
-    "nombre": "Casa V20 | Con piscina, admite mascotas y planta eléctrica",
+    "id": "casa-la-vizcaya-chichiriviche",
+    "nombre": "Casa La Vizcaya Chichiriviche | Con piscina, admite mascotas y planta eléctrica",
     "codigo": "V20",
     "linea": "Con piscina, admite mascotas y planta eléctrica",
     "tipo": "casa",
@@ -317,7 +317,11 @@
       "airbnb": "https://www.airbnb.com/rooms/1343691096017597181",
       "stay": ""
     },
-    "ubicacion_maps": ""
+    "ubicacion_maps": "",
+    "titulo": "Casa La Vizcaya Chichiriviche",
+    "ids_anteriores": [
+      "casa-v20"
+    ]
   },
   {
     "id": "casa-c20",
@@ -648,8 +652,8 @@
     "ubicacion_maps": ""
   },
   {
-    "id": "casa-m8",
-    "nombre": "Casa M8 | Beach house a minutos de la playa Bello Horizonte",
+    "id": "casa-margarita-beach-house",
+    "nombre": "Casa Margarita Beach House | Beach house a minutos de la playa Bello Horizonte",
     "codigo": "M8",
     "linea": "Beach house a minutos de la playa Bello Horizonte",
     "tipo": "casa",
@@ -721,7 +725,11 @@
       "airbnb": "https://www.airbnb.com/rooms/1050954911078802272",
       "stay": ""
     },
-    "ubicacion_maps": ""
+    "ubicacion_maps": "",
+    "titulo": "Casa Margarita Beach House",
+    "ids_anteriores": [
+      "casa-m8"
+    ]
   },
   {
     "id": "apartamento-v6",
@@ -880,8 +888,8 @@
     "ubicacion_maps": ""
   },
   {
-    "id": "villa-g15",
-    "nombre": "Villa G15 | Hospedaje VIP con bella vista",
+    "id": "guacharaca",
+    "nombre": "Guacharaca | Hospedaje VIP con bella vista",
     "codigo": "G15",
     "linea": "Hospedaje VIP con bella vista",
     "tipo": "villa",
@@ -954,7 +962,11 @@
       "airbnb": "https://www.airbnb.com/rooms/808033026351131662",
       "stay": ""
     },
-    "ubicacion_maps": ""
+    "ubicacion_maps": "",
+    "titulo": "Guacharaca",
+    "ids_anteriores": [
+      "villa-g15"
+    ]
   },
   {
     "id": "villa-a20",
@@ -1113,8 +1125,8 @@
     "ubicacion_maps": ""
   },
   {
-    "id": "casa-a12",
-    "nombre": "Casa A12 | Con piscina, wifi y agua de manantial",
+    "id": "casa-playa-aurora-morrocoy",
+    "nombre": "Casa playa Aurora Morrocoy | Con piscina, wifi y agua de manantial",
     "codigo": "A12",
     "linea": "Con piscina, wifi y agua de manantial",
     "tipo": "casa",
@@ -1167,7 +1179,11 @@
       "airbnb": "https://www.airbnb.com/rooms/1777764045451326018",
       "stay": ""
     },
-    "ubicacion_maps": ""
+    "ubicacion_maps": "",
+    "titulo": "Casa playa Aurora Morrocoy",
+    "ids_anteriores": [
+      "casa-a12"
+    ]
   },
   {
     "id": "escapada-para-4-tucacas",
@@ -1322,8 +1338,8 @@
     "ubicacion_maps": ""
   },
   {
-    "id": "villa-vr7",
-    "nombre": "Villa VR7 | Con parrillera, piscina y planta eléctrica total",
+    "id": "villa-chalet-el-retiro",
+    "nombre": "Villa Chalet el Retiro | Con parrillera, piscina y planta eléctrica total",
     "codigo": "VR7",
     "linea": "Con parrillera, piscina y planta eléctrica total",
     "tipo": "villa",
@@ -1396,7 +1412,11 @@
       "airbnb": "https://www.airbnb.com/rooms/1490110677233441961",
       "stay": "https://estei.app/stay/17905768801038301853/profile"
     },
-    "ubicacion_maps": ""
+    "ubicacion_maps": "",
+    "titulo": "Villa Chalet el Retiro",
+    "ids_anteriores": [
+      "villa-vr7"
+    ]
   },
   {
     "id": "villa-m33",
@@ -1803,8 +1823,8 @@
     "ubicacion_maps": ""
   },
   {
-    "id": "villa-gl22",
-    "nombre": "Villa GL22 | Vive la mejor experiencia en villa privada en Morrocoy",
+    "id": "la-galana",
+    "nombre": "La Galana | Vive la mejor experiencia en villa privada en Morrocoy",
     "codigo": "GL22",
     "linea": "Vive la mejor experiencia en villa privada en Morrocoy",
     "tipo": "villa",
@@ -1877,11 +1897,15 @@
       "airbnb": "https://www.airbnb.com/rooms/1070970861799333144",
       "stay": ""
     },
-    "ubicacion_maps": ""
+    "ubicacion_maps": "",
+    "titulo": "La Galana",
+    "ids_anteriores": [
+      "villa-gl22"
+    ]
   },
   {
-    "id": "casa-c10",
-    "nombre": "Casa C10 | Descansa en medio de la naturaleza de Sanare",
+    "id": "casa-de-playa-sanare",
+    "nombre": "Casa de Playa Sanare | Descansa en medio de la naturaleza de Sanare",
     "codigo": "C10",
     "linea": "Descansa en medio de la naturaleza de Sanare",
     "tipo": "casa",
@@ -1957,11 +1981,15 @@
       "stay": ""
     },
     "ubicacion_maps": "",
-    "horario": "Entrada de 3:00 a 9:00 p. m. · Salida 11:00 a. m."
+    "horario": "Entrada de 3:00 a 9:00 p. m. · Salida 11:00 a. m.",
+    "titulo": "Casa de Playa Sanare",
+    "ids_anteriores": [
+      "casa-c10"
+    ]
   },
   {
-    "id": "casa-m15",
-    "nombre": "Casa M15 | Escápate frente al mar, con piscina y planta eléctrica total",
+    "id": "casa-playa-norte-chichiriviche",
+    "nombre": "Casa playa norte Chichiriviche | Escápate frente al mar, con piscina y planta eléctrica total",
     "codigo": "M15",
     "linea": "Escápate frente al mar, con piscina y planta eléctrica total",
     "tipo": "casa",
@@ -2036,7 +2064,11 @@
       "airbnb": "https://www.airbnb.com/rooms/1517371833531043829",
       "stay": ""
     },
-    "ubicacion_maps": ""
+    "ubicacion_maps": "",
+    "titulo": "Casa playa norte Chichiriviche",
+    "ids_anteriores": [
+      "casa-m15"
+    ]
   },
   {
     "id": "townhouse-ciudad-flamingo",
