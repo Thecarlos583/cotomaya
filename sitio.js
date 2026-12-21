@@ -2011,7 +2011,7 @@
   function tarjetaBarco(b) {
     var slides = b.fotos.map(function (r, k) { return img(r, b.carpeta, b.alts[k] || "", "(min-width:900px) 30vw, 88vw", 600); })
       .concat(b.videos.map(function (v) {
-        return '<video class="t-video" muted loop playsinline preload="none" aria-label="Video a bordo de la ' + esc(b.nombre) + '" data-src="' + esc(b.carpeta + v.archivo) + '"' +
+        return '<video class="t-video" muted loop playsinline preload="none" aria-label="Video a bordo: ' + esc(b.nombre) + '" data-src="' + esc(b.carpeta + v.archivo) + '"' +
           (v.portada ? ' poster="' + esc(b.carpeta + v.portada) + '"' : "") + "></video>";
       }));
     var n = slides.length;

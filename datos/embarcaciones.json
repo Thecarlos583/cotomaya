@@ -367,6 +367,27 @@
     ]
   },
   {
+    "id": "catamaran",
+    "nombre": "Catamarán",
+    "tipo": "catamarán",
+    "capacidad": "",
+    "descripcion": "Paseo en catamarán por los cayos, con tiempo para bañarse en agua clara.",
+    "incluye": [],
+    "horario": "",
+    "salida": "",
+    "recorrido": "",
+    "opcional": "",
+    "zona": "",
+    "mensaje": "Hola Cotomaya, quiero información del paseo en catamarán. ¿Qué fechas tienen disponibles?",
+    "fotos": [],
+    "videos": [
+      {
+        "archivo": "catamaran/video-1.mp4",
+        "portada": "catamaran/video-1.webp"
+      }
+    ]
+  },
+  {
     "id": "lancha-deportiva",
     "nombre": "Lancha deportiva",
     "tipo": "lancha deportiva",
