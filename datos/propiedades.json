@@ -2317,5 +2317,41 @@
     },
     "ubicacion_maps": "",
     "titulo": "Apartamento en Gran Marina"
+  },
+  {
+    "id": "apartamento-en-pampatar",
+    "nombre": "Apartamento en Pampatar | Planta baja con vista al mar, cerca de Playa Moreno",
+    "codigo": "",
+    "linea": "Planta baja con vista al mar, cerca de Playa Moreno",
+    "tipo": "apartamento",
+    "categoria": "",
+    "ambito": "nacional",
+    "destino": "venezuela",
+    "zona": "isla-margarita",
+    "destacada": false,
+    "activa": true,
+    "capacidad": 5,
+    "habitaciones": 2,
+    "banos": 2,
+    "resumen": "Apartamento para 5 personas en Pampatar, en planta baja, con piscina y acceso a la playa.",
+    "descripcion": "Para descansar en familia sin subir escaleras: está en planta baja, con vista a la piscina y al mar.\nDos habitaciones: una con cama queen y otra con litera. Dos baños.\nQueda a pocos pasos de Playa Moreno y tiene acceso a la playa.",
+    "incluye": [
+      "Acceso a la playa",
+      "Piscina",
+      "Cocina",
+      "Wifi",
+      "Aire acondicionado",
+      "Televisor",
+      "Patio o balcón",
+      "Estacionamiento gratuito"
+    ],
+    "nota": "",
+    "fotos": [],
+    "videos": [],
+    "enlaces": {
+      "airbnb": "https://www.airbnb.com/rooms/1603424301001970050",
+      "stay": ""
+    },
+    "ubicacion_maps": ""
   }
 ]

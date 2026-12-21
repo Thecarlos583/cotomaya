@@ -459,7 +459,7 @@
       (p.resumen ? '<p class="tarjeta-resumen">' + esc(p.resumen) + "</p>" : "") +
       '<p class="tarjeta-datos">' + datos.join("") + "</p>" +
       '<div class="tarjeta-acciones"><a class="boton boton-reserva" href="' + url + '#donde-reservar">' + icono("calendario") + "<span>Ver disponibilidad</span></a>" +
-      '<div class="acciones-sub"><a class="enlace tarjeta-ver" href="' + url + '">Ver fotos y detalles' + icono("flecha") + "</a>" + botonCompartir(url, t[0], "compartir-chico") + "</div></div>" +
+      '<div class="acciones-sub"><a class="enlace tarjeta-ver" href="' + url + '">' + (n ? "Ver fotos y detalles" : "Ver detalles") + icono("flecha") + "</a>" + botonCompartir(url, t[0], "compartir-chico") + "</div></div>" +
       "</div></article>";
   }
   /* Fotos dentro de las tarjetas: los puntos siguen la foto; flechas en la computadora */
