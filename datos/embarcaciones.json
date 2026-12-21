@@ -277,6 +277,96 @@
     "videos": []
   },
   {
+    "id": "yate-sea-ray-44",
+    "nombre": "Yate Sea Ray 44",
+    "tipo": "yate",
+    "capacidad": "12",
+    "descripcion": "Paseo en yate Sea Ray de 44 pies, con dos camarotes y dos baños.",
+    "incluye": [
+      {
+        "texto": "Cava",
+        "corto": "Cava",
+        "icono": "cava"
+      },
+      {
+        "texto": "Sonido con Bluetooth",
+        "corto": "Sonido",
+        "icono": "sonido"
+      },
+      {
+        "texto": "2 camarotes",
+        "corto": "2 camarotes",
+        "icono": "cama"
+      },
+      {
+        "texto": "2 baños",
+        "corto": "2 baños",
+        "icono": "bano"
+      },
+      {
+        "texto": "Cocina y nevera",
+        "corto": "Cocina",
+        "icono": "cocina"
+      },
+      {
+        "texto": "Televisor",
+        "corto": "TV",
+        "icono": "tv"
+      },
+      {
+        "texto": "Agua dulce",
+        "corto": "Agua dulce",
+        "icono": "agua"
+      },
+      {
+        "texto": "Starlink",
+        "corto": "Starlink",
+        "icono": "wifi"
+      }
+    ],
+    "horario": "9:30 a. m. a 5:00 p. m.",
+    "salida": "Marina privada",
+    "opcional": "Parrillera, con pago adicional de $50",
+    "zona": "",
+    "mensaje": "Hola Cotomaya, quiero información del Yate Sea Ray 44 (44 pies). ¿Qué fechas tienen disponibles?",
+    "fotos": [
+      {
+        "archivo": "yate-sea-ray-44/exterior-aereo.webp",
+        "alt": "El yate Sea Ray visto desde arriba sobre el agua turquesa"
+      },
+      {
+        "archivo": "yate-sea-ray-44/exterior-perfil.webp",
+        "alt": "El yate Sea Ray de perfil, con los manglares al fondo"
+      },
+      {
+        "archivo": "yate-sea-ray-44/salon.webp",
+        "alt": "Salón del yate con mesa y sofás"
+      },
+      {
+        "archivo": "yate-sea-ray-44/salon-tv.webp",
+        "alt": "Sofá del salón y televisor"
+      },
+      {
+        "archivo": "yate-sea-ray-44/comedor.webp",
+        "alt": "Comedor y paso a los camarotes"
+      },
+      {
+        "archivo": "yate-sea-ray-44/camarote-principal.webp",
+        "alt": "Camarote principal con cama doble"
+      },
+      {
+        "archivo": "yate-sea-ray-44/camarote.webp",
+        "alt": "Segundo camarote"
+      }
+    ],
+    "videos": [
+      {
+        "archivo": "yate-sea-ray-44/video-1.mp4",
+        "portada": "yate-sea-ray-44/video-1.webp"
+      }
+    ]
+  },
+  {
     "id": "lancha-deportiva",
     "nombre": "Lancha deportiva",
     "tipo": "lancha deportiva",
