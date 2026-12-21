@@ -210,6 +210,26 @@
     return p ? { r: p.fotos[0], carpeta: p.carpeta, alt: p.alts[0] || "" } : null;
   }
 
+  /* Banner de temporada de la portada: config "aviso" (vacío = no se muestra) y "aviso_hasta" (AAAA-MM-DD, opcional).
+     El generador ya lo deja escrito; aquí se vence solo y se pone al día con config.json. Hora de Venezuela (UTC-4). */
+  function avisoVigente(texto, hasta) {
+    var hoy = new Date(Date.now() - 4 * 3600000).toISOString().slice(0, 10);
+    return !!texto && !(/^\d{4}-\d{2}-\d{2}$/.test(hasta || "") && hoy > hasta);
+  }
+  safe(function () {
+    var a = $("[data-aviso]");
+    if (a && !avisoVigente($("[data-aviso-texto]", a).textContent.trim(), a.getAttribute("data-hasta"))) a.hidden = true;
+  });
+  function avisoTemporada() {
+    var a = $("[data-aviso]");
+    if (!a || !("aviso" in CFG)) return;  /* sin config.json se queda como vino en la página */
+    var texto = String(CFG.aviso || "").trim();
+    if (texto) $("[data-aviso-texto]", a).textContent = texto;
+    var boton = $('[data-wa="aviso"]', a);
+    if (boton && CFG.mensajes && CFG.mensajes.aviso) boton.href = waUrl(CFG.mensajes.aviso);
+    a.hidden = !avisoVigente(texto, String(CFG.aviso_hasta || "").trim());
+  }
+
   function cargar() {
     if (D) return D;
     D = bajar("config", RESPALDO_CFG).then(function (cfg) {
@@ -2065,6 +2085,7 @@
   cargar().then(function (d) {
     safe(viajesInicio);
     safe(function () { comun(d); });
+    safe(avisoTemporada);
     if (PAGINAS[PAGINA]) safe(function () { PAGINAS[PAGINA](d); });
     safe(function () { pintarMapa(d); });
     safe(function () { pintarBarcos(d); });

@@ -1,6 +1,9 @@
 {
   "_ayuda": "Datos de la marca. Cambie aquí el WhatsApp, las redes, los nombres de las categorías y los mensajes. Un campo vacío \"\" no se muestra.",
   "marca": "Cotomaya Venezuela",
+  "_aviso": "Banner de temporada de la portada. Cambie el texto de \"aviso\" para cambiarlo, o déjelo en \"\" para quitarlo. \"aviso_hasta\" (AAAA-MM-DD) es opcional: pasado ese día el banner se oculta solo.",
+  "aviso": "Temporada de diciembre: lanchas disponibles hasta el 30 y hospedaje disponible para fin de año.",
+  "aviso_hasta": "2026-12-31",
   "dominio": "cotomayaturismo.com",
   "whatsapp_principal": "584245180022",
   "whatsapp_principal_visible": "+58 424-5180022",
@@ -75,7 +78,8 @@
     "sin_resultados": "Hola, estoy buscando un hospedaje con Cotomaya Venezuela y no encontré lo que necesito. ¿Me pueden ayudar?",
     "viaje": "Hola Cotomaya, quiero cotizar {servicio}:",
     "embarcacion": "Hola Cotomaya, quiero información de la {nombre} para un paseo por {zona}",
-    "propietarios": "Hola Cotomaya, tengo una propiedad y quiero información sobre la gestión"
+    "propietarios": "Hola Cotomaya, tengo una propiedad y quiero información sobre la gestión",
+    "aviso": "Hola Cotomaya, vi el aviso de la temporada en la web y quiero consultar disponibilidad"
   },
   "video_portada": "",
   "spline_escena": "",

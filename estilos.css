@@ -1960,3 +1960,14 @@ html:not(.js) [data-compartir-web] { display: none; }
   .js .portada-inicio .portada-cielo > p, .js .portada-inicio .portada-pie > * { animation: none; }
   .tocada { transform: none !important; }
 }
+
+/* Banner de temporada (config "aviso"): tarjeta fina con filete dorado, justo debajo de la portada */
+.aviso-temp { display: grid; gap: 12px; margin-bottom: 14px; padding: 16px 18px; border-radius: 20px; background: var(--hondo); border: 1px solid rgba(230,196,127,.8); box-shadow: 0 16px 34px rgba(9,56,66,.3); }
+.aviso-temp[hidden] { display: none; }
+.aviso-temp p { margin: 0; font-family: var(--titulo); font-size: 1.3rem; line-height: 1.25; font-weight: 600; text-wrap: pretty; }
+.aviso-temp .aviso-boton { width: 100%; }
+@media (min-width: 900px) {
+  .aviso-temp { grid-template-columns: 1fr auto; align-items: center; gap: 28px; padding: 16px 20px 16px 28px; margin-bottom: 18px; }
+  .aviso-temp p { font-size: 1.5rem; }
+  .aviso-temp .aviso-boton { width: auto; }
+}
