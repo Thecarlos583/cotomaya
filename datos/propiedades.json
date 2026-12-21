@@ -1756,6 +1756,85 @@
     "ubicacion_maps": ""
   },
   {
+    "id": "hotel-en-tucacas",
+    "nombre": "Hotel en Tucacas | Suites con desayuno, piscina y planta eléctrica total",
+    "codigo": "",
+    "linea": "Suites con desayuno, piscina y planta eléctrica total",
+    "tipo": "hotel",
+    "categoria": "",
+    "ambito": "nacional",
+    "destino": "venezuela",
+    "zona": "tucacas",
+    "destacada": false,
+    "activa": true,
+    "capacidad": 0,
+    "capacidad_habitacion": 8,
+    "habitaciones": 0,
+    "banos": 0,
+    "resumen": "Hotel con suites y desayuno en Tucacas, con piscina, área de bar y restaurante.",
+    "descripcion": "Hotel con suites en Tucacas. Tiene convenio para pasar el día en una casa club de playa.\nHabitación matrimonial: suite para parejas, con desayuno.\nHabitación séxtuple: suite para 6 personas, con desayuno.\nSuite doble para 8 personas: dos ambientes separados, 2 camas king y 2 baños privados, con desayuno.",
+    "incluye": [
+      "Desayuno",
+      "Planta eléctrica total",
+      "Piscina",
+      "Área de bar",
+      "Restaurante",
+      "Wifi",
+      "Baños con calentador y amenidades",
+      "Estacionamiento",
+      "Convenio para pasar el día en una casa club de playa"
+    ],
+    "nota": "",
+    "fotos": [
+      {
+        "archivo": "hotel-en-tucacas/01.webp",
+        "alt": "Piscina y fachada del hotel"
+      },
+      {
+        "archivo": "hotel-en-tucacas/02.webp",
+        "alt": "Habitación con cama matrimonial y cuadro del mar"
+      },
+      {
+        "archivo": "hotel-en-tucacas/03.webp",
+        "alt": "Habitación con dos camas y pared verde"
+      },
+      {
+        "archivo": "hotel-en-tucacas/04.webp",
+        "alt": "Habitación con dos camas y pared azul"
+      },
+      {
+        "archivo": "hotel-en-tucacas/05.webp",
+        "alt": "Habitación con cama matrimonial y pared naranja"
+      },
+      {
+        "archivo": "hotel-en-tucacas/06.webp",
+        "alt": "Habitación con escritorio y ventanal"
+      },
+      {
+        "archivo": "hotel-en-tucacas/07.webp",
+        "alt": "Vista desde la ventana hacia la playa"
+      },
+      {
+        "archivo": "hotel-en-tucacas/08.webp",
+        "alt": "Playa con sillas y churuatas"
+      },
+      {
+        "archivo": "hotel-en-tucacas/09.webp",
+        "alt": "Parque infantil bajo las palmeras frente al mar"
+      },
+      {
+        "archivo": "hotel-en-tucacas/10.webp",
+        "alt": "Parque infantil con toboganes en la arena"
+      }
+    ],
+    "videos": [],
+    "enlaces": {
+      "airbnb": "",
+      "stay": ""
+    },
+    "ubicacion_maps": ""
+  },
+  {
     "id": "villa-sg33",
     "nombre": "Villa SG33 | Tu paraíso para 33 huéspedes en Morrocoy",
     "codigo": "SG33",

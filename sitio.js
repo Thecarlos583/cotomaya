@@ -772,7 +772,7 @@
 
     function coincide(p) {
       return (!f.ambito || p.ambito === f.ambito) && (!f.zona || p.zona === f.zona) && (!f.tipo || p.tipo === f.tipo) &&
-        (!f.categoria || p.categoria === f.categoria) && (!f.personas || p.capacidad >= +f.personas);
+        (!f.categoria || p.categoria === f.categoria) && (!f.personas || (p.capacidad || p.capacidad_habitacion) >= +f.personas);
     }
     function etiqueta(k) {
       if (k === "ambito") { var a = d.porAmbito[f.ambito]; return a ? a.nombre : f.ambito; }
@@ -937,6 +937,7 @@
     var cat = categoria(p.categoria), dest = d.porDestino[p.destino], zona = nombreZona(d, p.zona), amb = d.porAmbito[p.ambito];
     var mensaje = msg("propiedad", { propiedad: tp[0] + (String(p.codigo || "").trim() ? " (código " + String(p.codigo).trim() + ")" : ""), zona: zona || "{zona}" });  /* el código va solo en el mensaje, para que la clienta identifique la propiedad */
     if (!zona) mensaje = mensaje.replace(" en {zona}", "");  /* zona por confirmar */
+    else if (tp[0].indexOf(zona.split(",")[0]) > -1) mensaje = mensaje.replace(" en " + zona, "");  /* el nombre ya dice el lugar */
 
     /* Galería: en el teléfono se desliza con el dedo; en la computadora, mosaico de 5 y visor con todas */
     var n = p.fotos.length, gal = "";

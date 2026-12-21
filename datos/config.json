@@ -52,6 +52,10 @@
       "singular": "Penthouse",
       "plural": "Penthouse"
     },
+    "hotel": {
+      "singular": "Hotel",
+      "plural": "Hoteles"
+    },
     "posada": {
       "singular": "Posada",
       "plural": "Posadas"
