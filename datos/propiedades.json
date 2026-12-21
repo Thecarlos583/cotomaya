@@ -1,7 +1,7 @@
 [
   {
-    "id": "apartamento-da32",
-    "nombre": "Condo DA32 privado | Familiar, para grupos, con planta eléctrica 100 % y pet friendly gratis",
+    "id": "condo-familiar-ciudad-flamingo",
+    "nombre": "Condo familiar Ciudad Flamingo, Chichiriviche, Falcón | Familiar, para grupos, con planta eléctrica 100 % y pet friendly gratis",
     "codigo": "DA32",
     "linea": "Familiar, para grupos, con planta eléctrica 100 % y pet friendly gratis",
     "tipo": "apartamento",
@@ -76,14 +76,15 @@
       "stay": "https://estei.app/stay/17904834717103319444/profile"
     },
     "ubicacion_maps": "",
-    "titulo": "Condo DA32 privado",
+    "titulo": "Condo familiar Ciudad Flamingo, Chichiriviche, Falcón",
     "ids_anteriores": [
-      "apartamento-p32"
+      "apartamento-p32",
+      "apartamento-da32"
     ]
   },
   {
-    "id": "villa-a12",
-    "nombre": "Villa A12 | En medio de la naturaleza",
+    "id": "villa-atlantico-sanare",
+    "nombre": "Villa Atlántico, Sanare, Falcón | En medio de la naturaleza",
     "codigo": "A12",
     "linea": "En medio de la naturaleza",
     "tipo": "villa",
@@ -158,11 +159,15 @@
       "airbnb": "https://www.airbnb.com/rooms/1363252481385140623",
       "stay": "https://estei.app/stay/17902475336042406496/profile"
     },
-    "ubicacion_maps": ""
+    "ubicacion_maps": "",
+    "titulo": "Villa Atlántico, Sanare, Falcón",
+    "ids_anteriores": [
+      "villa-a12"
+    ]
   },
   {
-    "id": "apartamento-l7",
-    "nombre": "Apartamento L7 | Con muelle y planta eléctrica total",
+    "id": "apartamento-chichimar",
+    "nombre": "Apartamento Chichimar | Con muelle y planta eléctrica total",
     "codigo": "L7",
     "linea": "Con muelle y planta eléctrica total",
     "tipo": "apartamento",
@@ -237,7 +242,11 @@
       "airbnb": "https://www.airbnb.com/rooms/1344280578135242839",
       "stay": ""
     },
-    "ubicacion_maps": ""
+    "ubicacion_maps": "",
+    "titulo": "Apartamento Chichimar",
+    "ids_anteriores": [
+      "apartamento-l7"
+    ]
   },
   {
     "id": "casa-la-vizcaya-chichiriviche",
@@ -888,8 +897,8 @@
     "ubicacion_maps": ""
   },
   {
-    "id": "guacharaca",
-    "nombre": "Guacharaca | Hospedaje VIP con bella vista",
+    "id": "villa-buena-vista-sanare",
+    "nombre": "Villa Buena Vista, Sanare | Hospedaje VIP con bella vista",
     "codigo": "G15",
     "linea": "Hospedaje VIP con bella vista",
     "tipo": "villa",
@@ -963,9 +972,10 @@
       "stay": ""
     },
     "ubicacion_maps": "",
-    "titulo": "Guacharaca",
+    "titulo": "Villa Buena Vista, Sanare",
     "ids_anteriores": [
-      "villa-g15"
+      "villa-g15",
+      "guacharaca"
     ]
   },
   {
@@ -1823,8 +1833,8 @@
     "ubicacion_maps": ""
   },
   {
-    "id": "la-galana",
-    "nombre": "La Galana | Vive la mejor experiencia en villa privada en Morrocoy",
+    "id": "villa-flamenco-morrocoy",
+    "nombre": "Villa Flamenco Morrocoy | Vive la mejor experiencia en villa privada en Morrocoy",
     "codigo": "GL22",
     "linea": "Vive la mejor experiencia en villa privada en Morrocoy",
     "tipo": "villa",
@@ -1898,9 +1908,10 @@
       "stay": ""
     },
     "ubicacion_maps": "",
-    "titulo": "La Galana",
+    "titulo": "Villa Flamenco Morrocoy",
     "ids_anteriores": [
-      "villa-gl22"
+      "villa-gl22",
+      "la-galana"
     ]
   },
   {
