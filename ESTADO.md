@@ -45,10 +45,16 @@
   - Banner de temporada en la portada: `datos/config.json`, `aviso` (vacío lo quita) y `aviso_hasta` (2026-12-31; se oculta solo).
   - Condo de Ciudad Flamingo: portada nueva (piscina con perro, sin marca de agua); salió la foto 01 de la piscina.
   - Cuando el nombre ya dice el lugar, el mensaje de WhatsApp no lo repite. El buscador del menú ya no muestra "V20" de ejemplo.
+- 21-12 (segunda ronda del prompt 89, publicado, VERSION 20261221b, regreso: etiqueta `antes-de-89b` aquí):
+  - Comercial nuevo en el marco de la portada: `fotos/tours/comercial-portada.mp4` (640x640, 12,2 s, con sonido), del video "WhatsApp Video 2026-12-20 at 8.50.32 PM". El cierre se reacomodó (aro arriba, web y número debajo) para que las olas no lo tapen. El anterior cerraba con un número mal escrito (+58 4241580022) y se retiró.
+  - Catamarán en Tours y yates (id `catamaran`), solo con video; sin capacidad, horario ni salida porque no los mandaron. Las personas en el video están autorizadas.
+  - Apartamento en Pampatar (/apartamento-en-pampatar), Isla Margarita: 5 personas, 2 habitaciones, 2 baños, enlace de Airbnb limpio, sin fotos (faltan). Isla Margarita ya no dice Próximamente.
+  - El banner de temporada quedó aprobado tal como está.
 
 ## Pendiente
-- 21-12: que María apruebe el texto del banner (la parte final de su audio no se entendió).
-- 21-12: preguntar a María: qué es "Casa House" (captura, después del COD CG15); categoría del hotel, cuántas habitaciones y huéspedes en total y cómo se llama; si el enlace de Airbnb que mandó (un apartamento en Pampatar) es el de Isla Margarita para agregarlo (no se guardó); si el video del catamarán con personas es para publicar (no se usó).
+- 21-12: fotos del apartamento de Pampatar (sala, las dos habitaciones, los dos baños, cocina, piscina y vista al mar): hoy sale con el ícono de cámara.
+- 21-12: datos que no vienen en sus carpetas: qué es "Casa House" (captura, después del COD CG15); nombre, categoría, habitaciones y huéspedes en total del hotel de Tucacas; capacidad y horario del catamarán.
+- 21-12: el comercial anterior traía +58 4241580022 (número mal escrito): revisar que no siga circulando en sus redes.
 - 21-12: la foto `apartamento-da32/08.webp` (habitación, ya estaba publicada) trae la marca de agua de Gemini abajo a la derecha: cambiarla o pedir la original.
 - 14-12: pedir a María el correo de reservas (se pone en `datos/config.json`, `correo_reservas`, y se genera).
 - 14-12: preguntar a María si quiere publicar las reseñas que nombran a Alberto, Cecilia, Adriana o a ella (hoy fuera).
