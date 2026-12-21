@@ -48,7 +48,7 @@
 
 ## Pendiente
 - 21-12: que María apruebe el texto del banner (la parte final de su audio no se entendió).
-- 21-12: preguntar a María: qué es "Casa House" (captura, después del COD CG15); categoría del hotel, cuántas habitaciones y huéspedes en total y cómo se llama; si el enlace de Airbnb que mandó (un apartamento en Pampatar) es el de Isla Margarita para agregarlo (no se guardó); si el video del catamarán con muchachas es para publicar (no se usó).
+- 21-12: preguntar a María: qué es "Casa House" (captura, después del COD CG15); categoría del hotel, cuántas habitaciones y huéspedes en total y cómo se llama; si el enlace de Airbnb que mandó (un apartamento en Pampatar) es el de Isla Margarita para agregarlo (no se guardó); si el video del catamarán con personas es para publicar (no se usó).
 - 21-12: la foto `apartamento-da32/08.webp` (habitación, ya estaba publicada) trae la marca de agua de Gemini abajo a la derecha: cambiarla o pedir la original.
 - 14-12: pedir a María el correo de reservas (se pone en `datos/config.json`, `correo_reservas`, y se genera).
 - 14-12: preguntar a María si quiere publicar las reseñas que nombran a Alberto, Cecilia, Adriana o a ella (hoy fuera).
