@@ -1440,12 +1440,13 @@
     $$("[data-tours-ambito]").forEach(function (caja) {
       var a = caja.getAttribute("data-tours-ambito");
       var lista = d.tours.filter(function (t) { return t.ambito === a; });
-      /* Tours nacionales sin ninguno activo: el bloque se oculta (los paseos en barco están en Yates y lanchas) */
-      var grupo = caja.closest(".grupo-tours");
-      if (a === "nacional" && !lista.length && grupo) {
-        grupo.hidden = true;
-        $$('a[href="#nacionales"]').forEach(function (x) { x.hidden = true; });
-        return;
+      /* Tours nacionales sin ninguno activo: se oculta la sección completa, no solo el bloque, para que no quede un hueco
+         (los paseos en barco están en Yates y lanchas) */
+      var seccion = caja.closest("#nacionales");
+      if (seccion) {
+        seccion.hidden = !lista.length;
+        $$('a[href="#nacionales"]').forEach(function (x) { x.hidden = !lista.length; });
+        if (!lista.length) return;
       }
       pintarTours(caja, lista, a);
     });
