@@ -2053,7 +2053,7 @@
     var h = decodeURIComponent(location.hash.slice(1));
     if (!h || !/^[a-z0-9-]+$/.test(h)) return;
     var el = document.getElementById(h);
-    if (el && el.closest("[data-embarcaciones]")) requestAnimationFrame(function () { el.scrollIntoView({ block: "start" }); });
+    if (el && (h === "condiciones" || el.closest("[data-embarcaciones]"))) requestAnimationFrame(function () { el.scrollIntoView({ block: "start" }); });
   }
   function pintarBarcos(d) {
     $$("[data-embarcaciones]").forEach(function (caja) {

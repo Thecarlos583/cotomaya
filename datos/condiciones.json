@@ -1,0 +1,42 @@
+{
+  "_ayuda": "Condiciones de servicio de la clienta para Morrocoy - Tucacas, tal cual las escribió. Se muestran en Tours y yates (#condiciones). \"abierta\": el punto sale desplegado. Después de cambiarlas hay que generar y publicar.",
+  "titulo": "Condiciones de Zarpe, Horario, Ruta, Embarque y Reprogramación (Morrocoy - Tucacas)",
+  "puntos": [
+    {
+      "titulo": "Horario del tour",
+      "texto": "La salida (zarpe) está pautada para las 9:30 a. m. y el retorno para las 5:00 p. m."
+    },
+    {
+      "titulo": "Itinerario y ruta del tour",
+      "texto": "El tour contempla un recorrido de tres rutas, que pueden incluir Cayo Sombrero, Pescadores o Bajo Tucupido, finalizando el resto de la tarde en Los Juanes (sujeto a las condiciones del mar y criterio de seguridad del capitán)."
+    },
+    {
+      "titulo": "Disponibilidad de la embarcación",
+      "texto": "La embarcación estará ubicada en el punto de embarque informado mediante Google Maps, en óptimas condiciones operativas y de seguridad, esperando para iniciar el tour a la hora acordada (9:30 a. m.)."
+    },
+    {
+      "titulo": "Autoridad y operación de la embarcación",
+      "texto": "El capitán es el único autorizado para conducir, operar y tomar decisiones sobre la embarcación y la tripulación. En el caso de los yates, el marinero es quien asiste al capitán en las maniobras y labores de la embarcación. Ningún pasajero está autorizado para manipular el timón o los controles."
+    },
+    {
+      "titulo": "Autoridad de suspensión",
+      "abierta": true,
+      "texto": "La cancelación o reprogramación por temas de clima procede única y exclusivamente cuando el Instituto Nacional de Espacios Acuáticos (INEA) informe oficialmente que no hay salida de embarcaciones en la zona. Mientras el INEA autorice el zarpe, la salida se mantiene."
+    },
+    {
+      "titulo": "Causales y plazo de reprogramación",
+      "abierta": true,
+      "texto": "La reprogramación del servicio aplica únicamente por dos motivos:",
+      "lista": [
+        "Cierre o prohibición oficial de zarpe emitida por el INEA por condiciones climáticas.",
+        "Falla técnica o mecánica de la embarcación que impida operar de forma segura."
+      ],
+      "cierre": "En cualquiera de estos dos casos, el servicio se reprogramará dentro de un lapso máximo de 6 meses (sujeto a disponibilidad)."
+    },
+    {
+      "titulo": "No reembolso por decisión del cliente",
+      "abierta": true,
+      "texto": "Si el zarpe está autorizado por el INEA y la embarcación se encuentra disponible en el punto indicado, no proceden cancelaciones, reprogramaciones ni reembolsos por decisión unilateral del cliente, inconformidad con el clima/pronóstico ni por inasistencia o retraso."
+    }
+  ]
+}

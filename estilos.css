@@ -154,6 +154,26 @@ html:not(.js) .portada-mar img:first-child { opacity: 1; }
 .mar-hoy dd { margin: 0; font-weight: 600; font-size: .96rem; line-height: 1.2; overflow-wrap: anywhere; }
 .mar-hoy small { display: block; margin-top: 10px; font-size: .86rem; }
 .mar-hoy-oscuro dl > div { background: rgba(255,255,255,.1); }
+/* Condiciones de zarpe: los puntos que tocan el dinero (.clave) salen abiertos y agrupados */
+.enlace-condiciones { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 600; font-size: .95rem; line-height: 1.35; text-decoration: underline; text-underline-offset: 4px; text-shadow: 0 1px 14px rgba(9,56,66,.55); }
+.enlace-condiciones:hover { color: var(--coral-oscuro); }
+.enlace-condiciones + .opiniones-google { margin-top: 4px; }
+.condiciones { margin-top: 56px; }
+.condiciones h3 { font-size: 1.75rem; margin-bottom: 20px; }
+.condiciones ol { list-style: none; margin: 0; padding: 0; }
+.condiciones ol > li { padding: 0 12px; border-top: 1px solid rgba(207,227,226,.24); }
+.condiciones ol > li:last-child { border-bottom: 1px solid rgba(207,227,226,.24); }
+.condiciones ol > li.clave { background: var(--tarjeta); box-shadow: inset 3px 0 0 var(--dorado); }
+.condiciones summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 0; list-style: none; cursor: pointer; font-weight: 600; line-height: 1.35; }
+.condiciones summary::-webkit-details-marker { display: none; }
+.condiciones summary::after { content: "+"; margin-left: auto; font: 400 1.5rem/1 var(--cuerpo); color: var(--dorado-claro); }
+.condiciones details[open] summary::after { content: "\2212"; }
+.cond-num { flex: none; width: 22px; font: 600 1.6rem/1 var(--titulo); color: var(--dorado-claro); font-variant-numeric: lining-nums; }
+.cond-titulo { min-width: 0; }
+.cond-texto { padding: 0 0 16px 34px; max-width: 68ch; }
+.cond-texto ul { margin: 8px 0; padding-left: 18px; }
+.cond-texto li + li { margin-top: 6px; }
+
 .paseos-mar h2 { margin-bottom: 18px; }
 
 /* Títulos con enlace */
@@ -328,6 +348,8 @@ html:not(.js) .dia-escena img:first-child { opacity: 1; }
   .mar-hoy small { grid-column: 2; margin-top: -14px; }
   .mar-hoy dl > div { padding: 16px; }
   .mar-hoy dd { font-size: 1.1rem; }
+  .condiciones { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 80px; }
+  .condiciones h3 { font-size: 2.3rem; margin: 0; }
 
   h2 { font-size: clamp(2.8rem, 4.6vw, 4.2rem); }
   .titulo-fila { margin-bottom: 34px; }
