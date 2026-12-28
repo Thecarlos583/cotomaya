@@ -144,16 +144,23 @@ html:not(.js) .portada-mar img:first-child { opacity: 1; }
 .eleccion-dato strong { display: block; font-family: var(--titulo); font-size: 1.28rem; }
 .eleccion-dato > span { font-size: .92rem; }
 
-/* El mar hoy */
-.inicio-hoy { padding-top: 26px; padding-bottom: 44px; }
-.mar-hoy-titulo { font-size: 1.02rem; margin-bottom: 12px; }
-.mar-hoy-titulo strong { font-family: var(--titulo); font-size: 1.5rem; margin-right: 4px; }
-.mar-hoy dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
-.mar-hoy dl > div { padding: 12px 10px; border-radius: 16px; background: var(--azul-claro); min-width: 0; }
-.mar-hoy dt { font-size: .84rem; margin-top: 4px; }
-.mar-hoy dd { margin: 0; font-weight: 600; font-size: .96rem; line-height: 1.2; overflow-wrap: anywhere; }
-.mar-hoy small { display: block; margin-top: 10px; font-size: .86rem; }
-.mar-hoy-oscuro dl > div { background: rgba(255,255,255,.1); }
+/* El clima frente a Tucacas */
+.mar-hoy { padding: 22px 20px 18px; border-radius: 24px; background: var(--azul-claro); }
+.mar-hoy-titulo { font-size: 1.9rem; }
+.mar-hoy-titulo span { display: block; margin-top: 4px; font: 400 .98rem/1.4 var(--cuerpo); letter-spacing: 0; color: var(--azul-medio); }
+.clima-ahora { display: flex; align-items: center; gap: 16px; margin: 16px 0; }
+.clima-icono { display: flex; color: var(--dorado); }
+.clima-ahora p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; font-weight: 600; }
+.clima-temp { font: 600 3.2rem/1 var(--titulo); font-variant-numeric: lining-nums; }
+.clima-temp[hidden] { display: none; }
+.mar-hoy dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin: 0; }
+.mar-hoy dl > div { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; align-content: start; padding: 12px 0; border-top: 1px solid rgba(207,227,226,.24); }
+.mar-hoy dl .ic { grid-row: span 2; margin-top: 2px; color: var(--dorado-claro); }
+.mar-hoy dt { font-size: .84rem; color: var(--azul-medio); }
+.mar-hoy dd { grid-column: 2; margin: 0; font-weight: 600; font-size: .96rem; line-height: 1.3; overflow-wrap: anywhere; }
+.clima-pie { margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(207,227,226,.24); font-size: .84rem; color: var(--azul-medio); }
+.seccion-yates .mar-hoy { margin-bottom: 32px; }
+
 /* Condiciones de zarpe: los puntos que tocan el dinero (.clave) salen abiertos y agrupados */
 .enlace-condiciones { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 600; font-size: .95rem; line-height: 1.35; text-decoration: underline; text-underline-offset: 4px; text-shadow: 0 1px 14px rgba(9,56,66,.55); }
 .enlace-condiciones:hover { color: var(--coral-oscuro); }
@@ -342,12 +349,11 @@ html:not(.js) .dia-escena img:first-child { opacity: 1; }
   .solo-pc { display: inline; }
   .eleccion .boton-ancho { padding-inline: 30px; }
 
-  .mar-hoy { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); align-items: center; gap: 28px; }
-  .mar-hoy-titulo { margin: 0; }
-  .mar-hoy-titulo strong { display: block; font-size: 2.2rem; }
-  .mar-hoy small { grid-column: 2; margin-top: -14px; }
-  .mar-hoy dl > div { padding: 16px; }
-  .mar-hoy dd { font-size: 1.1rem; }
+  .mar-hoy { display: grid; grid-template-columns: minmax(0, 310px) minmax(0, 1fr); align-items: center; gap: 8px 40px; padding: 28px 32px 22px; }
+  .clima-ahora { grid-column: 1; margin: 0; }
+  .mar-hoy-titulo { font-size: 2.3rem; align-self: end; }
+  .mar-hoy dl { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; }
+  .clima-pie { grid-column: 1 / -1; margin-top: 12px; }
   .condiciones { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 80px; }
   .condiciones h3 { font-size: 2.3rem; margin: 0; }
 
@@ -760,7 +766,6 @@ html:not(.js) .dia-escena img:first-child { opacity: 1; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-.seccion .mar-hoy { margin-top: 44px; }
 .seccion-tipos { padding-bottom: 8px; }
 /* En el teléfono, las filas de tarjetas se deslizan con el dedo en vez de alargar la página */
 @media (max-width: 899px) {

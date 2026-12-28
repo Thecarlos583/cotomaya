@@ -1196,31 +1196,101 @@
 
   /* ---- Piezas de Tours y Destinos: el mar hoy, mueva el sol, carta de los cayos y mapa ---- */
   function datos(sel, r) { var n = $(sel, r); return n ? JSON.parse(n.textContent) : null; }
-  /* El mar hoy: pronóstico real de Open-Meteo, con texto de respaldo */
+  /* El clima frente a Tucacas: pronóstico real de Open-Meteo, con texto de respaldo. Se refresca cada 15 minutos */
   safe(function () {
     var cajas = $$("[data-mar-hoy]"), solHoy = $("[data-sol-hoy]");
     if ((!cajas.length && !solHoy) || !window.fetch) return;
-    var LAT = 10.86, LON = -68.24;
-    var f1 = fetch("https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON + "&current=wind_speed_10m&daily=sunset&timezone=America%2FCaracas&forecast_days=1").then(function (r) { return r.json(); });
-    var f2 = fetch("https://marine-api.open-meteo.com/v1/marine?latitude=" + LAT + "&longitude=" + LON + "&current=wave_height&timezone=America%2FCaracas").then(function (r) { return r.json(); });
+    var BASE = "?latitude=10.86&longitude=-68.24&timezone=America%2FCaracas";
+    var CADA = 15 * 60000, VENCE = 60 * 60000, pedido = 0, bien = { aire: 0, mar: 0 }, horas = { aire: "", mar: "" };
+    var CIELO = { 0: ["Despejado", "despejado"], 1: ["Mayormente despejado", "despejado"], 2: ["Parcialmente nublado", "sol-nube"], 3: ["Nublado", "nube"],
+      45: ["Niebla", "niebla"], 48: ["Niebla", "niebla"], 51: ["Llovizna", "lluvia"], 53: ["Llovizna", "lluvia"], 55: ["Llovizna", "lluvia"],
+      56: ["Llovizna", "lluvia"], 57: ["Llovizna", "lluvia"], 61: ["Lluvia ligera", "lluvia"], 63: ["Lluvia", "lluvia"], 65: ["Lluvia fuerte", "lluvia"],
+      66: ["Lluvia", "lluvia"], 67: ["Lluvia fuerte", "lluvia"], 80: ["Chubascos", "lluvia"], 81: ["Chubascos", "lluvia"], 82: ["Chubascos fuertes", "lluvia"],
+      95: ["Tormenta", "tormenta"], 96: ["Tormenta con granizo", "tormenta"], 99: ["Tormenta con granizo", "tormenta"] };
+    var respaldo = {};
+    cajas.forEach(function (c, i) {
+      var r = respaldo[i] = { icono: $("[data-cielo-icono]", c).innerHTML };
+      $$("[data-dato]", c).forEach(function (x) { r[x.getAttribute("data-dato")] = x.textContent; });
+    });
+    function num(v, min, max) { return typeof v === "number" && isFinite(v) && v >= min && v <= max; }
     function hora(iso) {
-      var p = iso.split("T")[1].split(":"), h = +p[0];
-      return (h % 12 || 12) + ":" + p[1] + (h < 12 ? " a. m." : " p. m.");
+      var m = typeof iso === "string" && /T(\d\d):(\d\d)/.exec(iso);
+      if (!m) return "";
+      var h = +m[1];
+      return (h % 12 || 12) + ":" + m[2] + (h < 12 ? " a. m." : " p. m.");
     }
-    f1.then(function (d) {
-      var viento = Math.round(d.current.wind_speed_10m), sol = hora(d.daily.sunset[0]);
-      cajas.forEach(function (c) {
-        $('[data-dato="viento"]', c).textContent = viento + " km/h";
-        $('[data-dato="sol"]', c).textContent = sol;
-        $("[data-fuente]", c).hidden = false;
+    function pedir(url) {
+      var corte = window.AbortController ? new AbortController() : null;
+      var reloj = corte && setTimeout(function () { corte.abort(); }, 8000);
+      return fetch(url, corte ? { signal: corte.signal } : {}).then(function (r) {
+        if (!r.ok) throw new Error("respuesta " + r.status);
+        return r.json();
+      }).then(function (d) { clearTimeout(reloj); return d; }, function (err) { clearTimeout(reloj); throw err; });
+    }
+    /* valor vacío: vuelve el texto de respaldo */
+    function poner(clave, valor) {
+      cajas.forEach(function (c, i) {
+        var x = $('[data-dato="' + clave + '"]', c); if (!x) return;
+        x.textContent = valor || respaldo[i][clave];
+        if (clave === "temp") x.hidden = !valor;
       });
-      if (solHoy) { solHoy.textContent = "Hoy el sol se pone a las " + sol + " en Tucacas."; solHoy.hidden = false; }
-    }).catch(function () {});
-    f2.then(function (d) {
-      var ola = d.current.wave_height;
-      if (typeof ola !== "number") return;
-      cajas.forEach(function (c) { $('[data-dato="olas"]', c).textContent = ola.toFixed(1).replace(".", ",") + " m"; });
-    }).catch(function () {});
+    }
+    function cielo(codigo, deDia) {
+      var k = CIELO[codigo];
+      poner("cielo", k ? k[0] : "");
+      cajas.forEach(function (c, i) {
+        var n = k && (k[1] === "despejado" && deDia === 0 ? "luna" : k[1]);
+        var t = n && $('template[data-cielo-ic="' + n + '"]', c);
+        $("[data-cielo-icono]", c).innerHTML = t ? t.innerHTML : respaldo[i].icono;
+      });
+    }
+    function sello() {
+      var h = horas.aire || horas.mar;
+      cajas.forEach(function (c) {
+        var x = $("[data-actualizado]", c); if (!x) return;
+        x.textContent = h ? "Actualizado a las " + h + (/\.$/.test(h) ? "" : ".") : "";
+        x.hidden = !h;
+      });
+    }
+    function aire(d) {
+      var a = (d && d.current) || {}, dia = (d && d.daily) || {};
+      var temp = num(a.temperature_2m, -20, 60), viento = num(a.wind_speed_10m, 0, 400);
+      var lluvia = (dia.precipitation_probability_max || [])[0], sol = hora((dia.sunset || [])[0]);
+      if (!temp && !viento && !sol) throw new Error("respuesta sin datos");
+      poner("temp", temp ? Math.round(a.temperature_2m) + " °C" : "");
+      cielo(a.weather_code, a.is_day);
+      poner("viento", viento ? Math.round(a.wind_speed_10m) + " km/h" : "");
+      poner("lluvia", num(lluvia, 0, 100) ? Math.round(lluvia) + " % de probabilidad" : "");
+      poner("sol", sol);
+      if (solHoy) { solHoy.textContent = sol ? "Hoy el sol se pone a las " + sol + " en Tucacas." : ""; solHoy.hidden = !sol; }
+      bien.aire = Date.now(); horas.aire = hora(a.time);
+    }
+    function mar(d) {
+      var a = (d && d.current) || {};
+      if (!num(a.wave_height, 0, 30)) throw new Error("respuesta sin olas");
+      poner("olas", a.wave_height.toFixed(1).replace(".", ",") + " m");
+      bien.mar = Date.now(); horas.mar = hora(a.time);
+    }
+    /* Si falla un refresco se conserva lo anterior (con su hora) hasta que tenga más de una hora */
+    function falla(cual) {
+      if (Date.now() - bien[cual] < VENCE) return;
+      horas[cual] = "";
+      if (cual === "mar") { poner("olas", ""); return; }
+      ["temp", "viento", "lluvia", "sol"].forEach(function (k) { poner(k, ""); });
+      cielo(null);
+      if (solHoy) solHoy.hidden = true;
+    }
+    function traer() {
+      pedido = Date.now();
+      pedir("https://api.open-meteo.com/v1/forecast" + BASE + "&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=sunset,precipitation_probability_max&forecast_days=1")
+        .then(aire).catch(function () { falla("aire"); }).then(sello);
+      if (cajas.length) pedir("https://marine-api.open-meteo.com/v1/marine" + BASE + "&current=wave_height")
+        .then(mar).catch(function () { falla("mar"); }).then(sello);
+    }
+    function revisar() { if (document.visibilityState !== "hidden" && Date.now() - pedido >= CADA) traer(); }
+    traer();
+    setInterval(revisar, 30000);
+    document.addEventListener("visibilitychange", revisar);
   });
 
   /* Mueva el sol */
