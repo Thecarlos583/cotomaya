@@ -1998,3 +1998,15 @@ html:not(.js) [data-compartir-web] { display: none; }
   .aviso-temp p { font-size: 1.5rem; }
   .aviso-temp .aviso-boton { width: auto; }
 }
+
+/* ---------- Video vertical en la portada (config "video_circulo_marco": "vertical") ----------
+   Marco 3:4: se ve todo el ancho del video y solo se recorta agua por debajo. Sin la clave, no se aplica nada. */
+.video-vertical .sol-capa { aspect-ratio: 3 / 4; }
+.video-vertical .sol video { object-fit: cover; object-position: 50% 0; }
+@media (max-width: 899px) {
+  .portada-viva.video-vertical { --sol: clamp(220px, calc((100svh - var(--barra-alto) - 420px) * .75), min(70vw, 300px)); --olas: 50px; }
+  .portada-viva.video-vertical .sol-capa { width: var(--sol); margin: 16px auto 26px; }
+}
+@media (min-width: 900px) {
+  .video-vertical .sol-capa { --ancho: min(32vw, 420px, calc(clamp(640px, 100svh, 900px) * .48)); top: 15%; width: var(--ancho); margin-left: calc(var(--ancho) / -2); }
+}

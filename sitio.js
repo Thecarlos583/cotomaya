@@ -593,8 +593,10 @@
         function seguir() {
           pendiente = false;
           var r = caja.getBoundingClientRect(), q = port.getBoundingClientRect(), m = r.width * 0.06;
-          bocina.style.left = Math.round(r.right - q.left - 44 - m) + "px";
-          bocina.style.top = Math.round(r.bottom - q.top - 44 - m) + "px";
+          /* Marco vertical: la bocina va montada en la esquina, por debajo de las letras del video */
+          var vert = port.classList.contains("video-vertical");
+          bocina.style.left = Math.round(r.right - q.left - (vert ? 28 : 44 + m)) + "px";
+          bocina.style.top = Math.round(r.bottom - q.top - (vert ? 36 : 44 + m)) + "px";
         }
         function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(seguir); } }
         window.addEventListener("scroll", pedir, { passive: true }); window.addEventListener("resize", pedir); seguir();
